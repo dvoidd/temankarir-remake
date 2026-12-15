@@ -48,6 +48,7 @@ export interface JobItem {
   description: string;
   requirements: string[];
   is_verified: boolean;
+  status?: 'active' | 'expired';
 }
 
 export interface PlatformStats {
@@ -57,4 +58,68 @@ export interface PlatformStats {
   total_registrations: number;
   total_cv_orders: number;
   total_job_applications: number;
+}
+
+export interface AdminUser {
+  id: number;
+  username: string;
+  email: string;
+  name: string;
+}
+
+export interface AdminDashboardStats {
+  academy_programs: number;
+  academy_registrations: number;
+  cv_packages: number;
+  cv_orders: number;
+  jobs_active: number;
+  jobs_total: number;
+  job_applications: number;
+}
+
+export interface AcademyRegistration {
+  id: number;
+  registration_code: string;
+  program_id: number;
+  program_title: string | null;
+  full_name: string;
+  email: string;
+  whatsapp: string;
+  city: string | null;
+  package_type: string;
+  notes: string | null;
+  payment_status: 'pending' | 'paid' | 'cancelled';
+  created_at: string;
+}
+
+export interface CvOrder {
+  id: number;
+  order_code: string;
+  package_id: number;
+  package_name: string | null;
+  full_name: string;
+  email: string;
+  whatsapp: string;
+  target_role: string;
+  experience_level: string;
+  current_cv_url: string | null;
+  notes: string | null;
+  ats_score_estimate: number | null;
+  status: 'pending' | 'in_review' | 'completed';
+  created_at: string;
+}
+
+export interface JobApplication {
+  id: number;
+  application_code: string;
+  job_id: number;
+  job_title: string | null;
+  company: string | null;
+  full_name: string;
+  email: string;
+  whatsapp: string;
+  portfolio_url: string | null;
+  cover_note: string | null;
+  status: 'submitted' | 'shortlisted' | 'rejected';
+  created_at: string;
 }

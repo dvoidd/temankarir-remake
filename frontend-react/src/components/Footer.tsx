@@ -32,6 +32,7 @@ export const Footer: React.FC = () => {
           <ul className="space-y-2 text-sm text-slate-200">
             <li>WhatsApp: +62 898-1561-995</li>
             <li>Instagram: @temankaririd</li>
+            <li><Link to="/admin" className="text-tk-yellow/90 hover:text-tk-yellow font-semibold">Panel Admin</Link></li>
           </ul>
         </div>
       </div>

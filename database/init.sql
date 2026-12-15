@@ -99,6 +99,28 @@ CREATE TABLE IF NOT EXISTS job_applications (
     FOREIGN KEY (job_id) REFERENCES jobs(id) ON DELETE CASCADE
 );
 
+-- 4. Admin Users & Auth Tokens
+CREATE TABLE IF NOT EXISTS admin_users (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(60) NOT NULL UNIQUE,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    name VARCHAR(120) NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS admin_tokens (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    admin_id BIGINT UNSIGNED NOT NULL,
+    token VARCHAR(120) NOT NULL UNIQUE,
+    expires_at TIMESTAMP NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (admin_id) REFERENCES admin_users(id) ON DELETE CASCADE
+);
+
+INSERT IGNORE INTO admin_users (username, email, name, password_hash) VALUES
+('admin', 'admin@temankarir.id', 'Admin TemanKarir', '$2y$12$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
+
 -- Seed: Teman Karir Academy
 INSERT INTO academy_programs (slug, title, category, mode, schedule_label, price, original_price, price_note, summary, highlights, is_featured, status) VALUES
 ('human-capital-series', 'Human Capital Series: On Job Training Human Capital', 'intensif', 'Offline + Online (Zoom)', '3 Pertemuan: 17, 22 & 28 Des', 139000, 350000, 'Paket 3 orang Rp375.000', 'Program intensif berbasis standar BNSP HR dengan project nyata, penilaian langsung, dan sertifikat.', JSON_ARRAY('Berbasis standar BNSP HR', 'Project nyata & studi kasus HR', 'Sertifikat & evaluasi langsung'), TRUE, 'open'),
