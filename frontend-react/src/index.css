@@ -128,3 +128,22 @@ body {
 .tk-btn:active {
   transform: translateY(0);
 }
+
+@keyframes tk-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.tk-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: tk-marquee 26s linear infinite;
+}
+
+.tk-marquee-wrap:hover .tk-marquee-track {
+  animation-play-state: paused;
+}

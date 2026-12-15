@@ -80,20 +80,25 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Typographic Ticker Strip */}
-      <div className="bg-tk-navy text-tk-yellow py-3 px-4 overflow-hidden border-b border-tk-navy">
-        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-[11px] sm:text-xs font-extrabold tracking-widest uppercase">
-          <span>CV &amp; LINKEDIN</span>
-          <span className="text-white/40">/</span>
-          <span>LATIHAN INTERVIEW</span>
-          <span className="text-white/40">/</span>
-          <span>PSIKOTES</span>
-          <span className="text-white/40">/</span>
-          <span>CAREER COACHING</span>
-          <span className="text-white/40">/</span>
-          <span>INFO LOKER</span>
-          <span className="text-white/40">/</span>
-          <span>#TEMANSIAPKERJA</span>
+      {/* Typographic Running Text Ticker Strip */}
+      <div className="tk-marquee-wrap bg-tk-navy text-tk-yellow py-3 overflow-hidden border-b border-tk-navy">
+        <div className="tk-marquee-track text-[11px] sm:text-xs font-extrabold tracking-widest uppercase whitespace-nowrap">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="flex items-center gap-6 pr-6">
+              <span>CV &amp; LINKEDIN</span>
+              <span className="text-white/45">•</span>
+              <span>LATIHAN INTERVIEW</span>
+              <span className="text-white/45">•</span>
+              <span>PSIKOTES</span>
+              <span className="text-white/45">•</span>
+              <span>CAREER COACHING</span>
+              <span className="text-white/45">•</span>
+              <span>INFO LOKER</span>
+              <span className="text-white/45">•</span>
+              <span>#TEMANSIAPKERJA</span>
+              <span className="text-white/45">•</span>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -176,7 +181,7 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-white border border-tk-navy/12 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div id="mitra" className="bg-white border border-tk-navy/12 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <span className="text-xs font-extrabold uppercase tracking-widest text-[#B88900]">dipercaya bareng</span>
               <h3 className="text-2xl font-black text-tk-navy mt-1">Mitra Perusahaan</h3>
@@ -455,7 +460,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 7. TEMAN SUKSES (TESTIMONI) */}
-      <section className="tk-bg-cream py-16 px-4 sm:px-6 border-b border-tk-navy/10">
+      <section id="cerita" className="tk-bg-cream py-16 px-4 sm:px-6 border-b border-tk-navy/10">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-2xl mb-10">
             <span className="text-xs font-extrabold uppercase tracking-widest text-[#B88900]">Teman Sukses</span>
@@ -464,42 +469,76 @@ export const HomePage: React.FC = () => {
             </h2>
           </div>
 
-          <div className="bg-tk-navy text-white rounded-2xl p-6 sm:p-8 mb-6">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-tk-yellow">Teman Sukses · Highlight</span>
-            <h3 className="text-2xl font-black mt-2">Cerita Mas Rif’al</h3>
-            <blockquote className="mt-3 text-base sm:text-lg text-slate-100 leading-relaxed">
-              “Dalam waktu kurang dari sebulan, saya sudah resmi bekerja sebagai UI/UX Designer di tempat baru, sesuatu yang sebelumnya rasanya masih jauh.”
-            </blockquote>
-            <p className="mt-3 text-sm text-slate-300 leading-relaxed">
-              “Yang paling berkesan dari Teman Karir adalah bagaimana mereka benar-benar menyiapkan saya. Saya diberi tahu apa saja yang perlu disiapkan sebelum interview, sehingga saya bisa berbicara dengan lebih percaya diri. Penyampaian saat sesi tanya jawabnya pun terasa santai dan mengalir, jadi saya tidak terlalu tegang dan bisa jadi diri sendiri.”
-            </p>
-            <div className="mt-4 text-xs font-bold text-tk-yellow">
-              Rif’al Mafaza · UI/UX Designer · IT Japan Company (branch Indonesia)
+          <div className="bg-tk-navy text-white rounded-2xl p-6 sm:p-8 mb-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div className="md:col-span-4">
+              <img
+                src="/wp-content/uploads/2026/10/rifal-mafaza-teman-sukses.jpg"
+                alt="Rif'al Mafaza, UI/UX Designer"
+                className="w-full h-72 md:h-80 object-cover object-top rounded-xl border border-white/15"
+                loading="lazy"
+              />
+            </div>
+            <div className="md:col-span-8">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-tk-yellow">Teman Sukses · Highlight</span>
+              <h3 className="text-2xl font-black mt-2">Cerita Mas Rif’al</h3>
+              <blockquote className="mt-3 text-base sm:text-lg text-slate-100 leading-relaxed">
+                “Dalam waktu kurang dari sebulan, saya sudah resmi bekerja sebagai UI/UX Designer di tempat baru, sesuatu yang sebelumnya rasanya masih jauh.”
+              </blockquote>
+              <p className="mt-3 text-sm text-slate-300 leading-relaxed">
+                “Yang paling berkesan dari Teman Karir adalah bagaimana mereka benar-benar menyiapkan saya. Saya diberi tahu apa saja yang perlu disiapkan sebelum interview, sehingga saya bisa berbicara dengan lebih percaya diri. Penyampaian saat sesi tanya jawabnya pun terasa santai dan mengalir, jadi saya tidak terlalu tegang dan bisa jadi diri sendiri.”
+              </p>
+              <div className="mt-4 text-xs font-bold text-tk-yellow">
+                Rif’al Mafaza · UI/UX Designer · IT Japan Company (branch Indonesia)
+              </div>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white border border-tk-navy/12 rounded-2xl p-6">
-              <h4 className="font-black text-tk-navy">Suldi Panca Mulia</h4>
-              <p className="text-xs font-bold text-[#B88900] mt-0.5">General Affairs · Mining Industry, Morowali</p>
-              <p className="mt-3 text-sm text-tk-ink leading-relaxed">
-                Lulusan Pendidikan Bahasa Inggris yang sempat bingung memilih antara Finance atau General Affairs. Setelah ikut Teman Karir Academy, arah karirnya jadi jelas: sekarang berkarir di bidang General Services di industri tambang.
-              </p>
-              <p className="mt-3 text-[11px] text-tk-ink/70">Diceritakan ulang dari obrolan dengan Panca.</p>
+            <div className="bg-white border border-tk-navy/12 rounded-2xl overflow-hidden flex flex-col">
+              <img
+                src="/wp-content/uploads/2026/10/ChatGPT-Image-Jun-15-2026-09_40_25-AM-768x953.png"
+                alt="Suldi Panca Mulia, General Affairs"
+                className="w-full h-64 object-cover object-top"
+                loading="lazy"
+              />
+              <div className="p-6 flex-1">
+                <h4 className="font-black text-tk-navy">Suldi Panca Mulia</h4>
+                <p className="text-xs font-bold text-[#B88900] mt-0.5">General Affairs · Mining Industry, Morowali</p>
+                <p className="mt-3 text-sm text-tk-ink leading-relaxed">
+                  Lulusan Pendidikan Bahasa Inggris yang sempat bingung memilih antara Finance atau General Affairs. Setelah ikut Teman Karir Academy, arah karirnya jadi jelas: sekarang berkarir di bidang General Services di industri tambang.
+                </p>
+                <p className="mt-3 text-[11px] text-tk-ink/70">Diceritakan ulang dari obrolan dengan Panca.</p>
+              </div>
             </div>
-            <div className="bg-white border border-tk-navy/12 rounded-2xl p-6">
-              <h4 className="font-black text-tk-navy">Ugustiningtyas</h4>
-              <p className="text-xs font-bold text-[#B88900] mt-0.5">Jr. Odoo Developer · Head Office Mining Industry &amp; Holding Company</p>
-              <p className="mt-3 text-sm text-tk-ink leading-relaxed">
-                “Awalnya saya kurang percaya diri karena pemahaman Odoo saya masih sebatas teori. Saya dibantu mulai dari persiapan CV hingga bimbingan mendalam untuk wawancara kerja. Bimbingannya terstruktur, jelas, dan tepat sasaran. Saya sangat bersyukur dan bangga bisa lolos seleksi.”
-              </p>
+            <div className="bg-white border border-tk-navy/12 rounded-2xl overflow-hidden flex flex-col">
+              <img
+                src="/wp-content/uploads/2026/10/ugustiningtyas-teman-sukses.jpg"
+                alt="Ugustiningtyas, Jr. Odoo Developer"
+                className="w-full h-64 object-cover object-top"
+                loading="lazy"
+              />
+              <div className="p-6 flex-1">
+                <h4 className="font-black text-tk-navy">Ugustiningtyas</h4>
+                <p className="text-xs font-bold text-[#B88900] mt-0.5">Jr. Odoo Developer · Head Office Mining Industry &amp; Holding Company</p>
+                <p className="mt-3 text-sm text-tk-ink leading-relaxed">
+                  “Awalnya saya kurang percaya diri karena pemahaman Odoo saya masih sebatas teori. Saya dibantu mulai dari persiapan CV hingga bimbingan mendalam untuk wawancara kerja. Bimbingannya terstruktur, jelas, dan tepat sasaran. Saya sangat bersyukur dan bangga bisa lolos seleksi.”
+                </p>
+              </div>
             </div>
-            <div className="bg-white border border-tk-navy/12 rounded-2xl p-6">
-              <h4 className="font-black text-tk-navy">Rahma Khaerunnisa</h4>
-              <p className="text-xs font-bold text-[#B88900] mt-0.5">Pelanggan Teman Bikin CV · Lolos screening interview kerja ke Turki</p>
-              <p className="mt-3 text-sm text-tk-ink leading-relaxed">
-                “Gak expect di Teman Karir bisa dibuatin CV dengan harga murah, dapat 1 CV ATS, 1 CV Design, bisa revisi berkali-kali lagi, sabar banget Kak Yus nyaa. Alhamdulillah dengan CV baru ini aku bisa lulus di screening interview online untuk kerja ke Turki”
-              </p>
+            <div className="bg-white border border-tk-navy/12 rounded-2xl overflow-hidden flex flex-col">
+              <img
+                src="/wp-content/uploads/2026/12/testi-rahma-khaerunnisa.jpg"
+                alt="Rahma Khaerunnisa, Pelanggan Teman Bikin CV"
+                className="w-full h-64 object-cover object-top"
+                loading="lazy"
+              />
+              <div className="p-6 flex-1">
+                <h4 className="font-black text-tk-navy">Rahma Khaerunnisa</h4>
+                <p className="text-xs font-bold text-[#B88900] mt-0.5">Pelanggan Teman Bikin CV · Lolos screening interview kerja ke Turki</p>
+                <p className="mt-3 text-sm text-tk-ink leading-relaxed">
+                  “Gak expect di Teman Karir bisa dibuatin CV dengan harga murah, dapat 1 CV ATS, 1 CV Design, bisa revisi berkali-kali lagi, sabar banget Kak Yus nyaa. Alhamdulillah dengan CV baru ini aku bisa lulus di screening interview online untuk kerja ke Turki”
+                </p>
+              </div>
             </div>
           </div>
         </div>

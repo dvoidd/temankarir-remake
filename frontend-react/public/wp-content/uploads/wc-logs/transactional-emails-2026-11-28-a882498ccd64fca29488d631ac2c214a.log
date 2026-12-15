@@ -1,0 +1,2 @@
+2026-11-28T14:14:50+00:00 INFO Email "new_order" for order #522 sent CONTEXT: {"email_type":"new_order","status":"sent","recipient":"muhyusriansyah21@gmail.com","order":522}
+2026-11-28T14:14:50+00:00 INFO Email "customer_on_hold_order" for order #522 sent CONTEXT: {"email_type":"customer_on_hold_order","status":"sent","recipient":"angelinalistyani02","order":522}

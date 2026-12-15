@@ -1,0 +1,2 @@
+2026-12-10T02:53:21+00:00 INFO Email "customer_new_account" for user #21 sent CONTEXT: {"email_type":"customer_new_account","status":"sent","recipient":"arsenalf950","user":21}
+2026-12-10T07:22:35+00:00 INFO Email "customer_completed_order" for order #522 sent CONTEXT: {"email_type":"customer_completed_order","status":"sent","recipient":"angelinalistyani02","order":522}

@@ -1,0 +1,4 @@
+2026-12-04T07:12:38+00:00 INFO Starting batch import. Cursor: 2026-12-03 19:01:39 (ID: 0), batch size: 100
+2026-12-04T07:12:38+00:00 INFO No orders to process
+2026-12-04T20:26:15+00:00 INFO Starting batch import. Cursor: 2026-12-04 07:12:38 (ID: 0), batch size: 100
+2026-12-04T20:26:15+00:00 INFO No orders to process

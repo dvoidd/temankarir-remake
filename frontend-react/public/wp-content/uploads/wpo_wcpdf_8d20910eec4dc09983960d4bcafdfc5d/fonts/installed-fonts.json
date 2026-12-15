@@ -1,0 +1,26 @@
+{
+    "open sans": {
+        "normal": "\/home\/u996802424\/domains\/temankarir.id\/public_html\/wp-content\/uploads\/wpo_wcpdf_8d20910eec4dc09983960d4bcafdfc5d\/fonts\/OpenSans-Normal",
+        "bold": "\/home\/u996802424\/domains\/temankarir.id\/public_html\/wp-content\/uploads\/wpo_wcpdf_8d20910eec4dc09983960d4bcafdfc5d\/fonts\/OpenSans-Bold",
+        "italic": "\/home\/u996802424\/domains\/temankarir.id\/public_html\/wp-content\/uploads\/wpo_wcpdf_8d20910eec4dc09983960d4bcafdfc5d\/fonts\/OpenSans-Italic",
+        "bold_italic": "\/home\/u996802424\/domains\/temankarir.id\/public_html\/wp-content\/uploads\/wpo_wcpdf_8d20910eec4dc09983960d4bcafdfc5d\/fonts\/OpenSans-BoldItalic"
+    },
+    "segoe": {
+        "normal": "\/home\/u996802424\/domains\/temankarir.id\/public_html\/wp-content\/uploads\/wpo_wcpdf_8d20910eec4dc09983960d4bcafdfc5d\/fonts\/Segoe-Normal",
+        "bold": "\/home\/u996802424\/domains\/temankarir.id\/public_html\/wp-content\/uploads\/wpo_wcpdf_8d20910eec4dc09983960d4bcafdfc5d\/fonts\/Segoe-Bold",
+        "italic": "\/home\/u996802424\/domains\/temankarir.id\/public_html\/wp-content\/uploads\/wpo_wcpdf_8d20910eec4dc09983960d4bcafdfc5d\/fonts\/Segoe-Italic",
+        "bold_italic": "\/home\/u996802424\/domains\/temankarir.id\/public_html\/wp-content\/uploads\/wpo_wcpdf_8d20910eec4dc09983960d4bcafdfc5d\/fonts\/Segoe-BoldItalic"
+    },
+    "roboto slab": {
+        "normal": "\/home\/u996802424\/domains\/temankarir.id\/public_html\/wp-content\/uploads\/wpo_wcpdf_8d20910eec4dc09983960d4bcafdfc5d\/fonts\/RobotoSlab-Normal",
+        "bold": "\/home\/u996802424\/domains\/temankarir.id\/public_html\/wp-content\/uploads\/wpo_wcpdf_8d20910eec4dc09983960d4bcafdfc5d\/fonts\/RobotoSlab-Bold",
+        "italic": "\/home\/u996802424\/domains\/temankarir.id\/public_html\/wp-content\/uploads\/wpo_wcpdf_8d20910eec4dc09983960d4bcafdfc5d\/fonts\/RobotoSlab-Italic",
+        "bold_italic": "\/home\/u996802424\/domains\/temankarir.id\/public_html\/wp-content\/uploads\/wpo_wcpdf_8d20910eec4dc09983960d4bcafdfc5d\/fonts\/RobotoSlab-BoldItalic"
+    },
+    "currencies": {
+        "normal": "\/home\/u996802424\/domains\/temankarir.id\/public_html\/wp-content\/uploads\/wpo_wcpdf_8d20910eec4dc09983960d4bcafdfc5d\/fonts\/currencies",
+        "bold": "\/home\/u996802424\/domains\/temankarir.id\/public_html\/wp-content\/uploads\/wpo_wcpdf_8d20910eec4dc09983960d4bcafdfc5d\/fonts\/currencies",
+        "italic": "\/home\/u996802424\/domains\/temankarir.id\/public_html\/wp-content\/uploads\/wpo_wcpdf_8d20910eec4dc09983960d4bcafdfc5d\/fonts\/currencies",
+        "bold_italic": "\/home\/u996802424\/domains\/temankarir.id\/public_html\/wp-content\/uploads\/wpo_wcpdf_8d20910eec4dc09983960d4bcafdfc5d\/fonts\/currencies"
+    }
+}
