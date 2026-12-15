@@ -65,22 +65,28 @@ export const Navbar: React.FC = () => {
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-tk-navy/10 bg-tk-cream px-4 py-3 space-y-2">
-          {navItems.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              onClick={() => setOpen(false)}
-              className={`block px-4 py-2.5 rounded-xl font-bold text-sm transition-colors ${
-                pathname === item.to
-                  ? 'bg-tk-navy text-tk-yellow'
-                  : 'bg-white border border-tk-navy/10 text-tk-navy hover:bg-tk-cream-soft'
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
+        <>
+          <div
+            className="md:hidden fixed inset-0 top-16 z-30 bg-tk-navy/25 backdrop-blur-[1px]"
+            onClick={() => setOpen(false)}
+          />
+          <div className="md:hidden absolute top-full left-0 right-0 z-50 border-t border-b border-tk-navy/15 bg-tk-cream/95 backdrop-blur px-4 py-3 space-y-2 shadow-xl">
+            {navItems.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={() => setOpen(false)}
+                className={`block px-4 py-2.5 rounded-xl font-bold text-sm transition-colors ${
+                  pathname === item.to
+                    ? 'bg-tk-navy text-tk-yellow'
+                    : 'bg-white border border-tk-navy/10 text-tk-navy hover:bg-tk-cream-soft'
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </>
       )}
     </header>
   );
