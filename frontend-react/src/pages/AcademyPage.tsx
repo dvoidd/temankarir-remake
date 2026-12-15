@@ -1,8 +1,27 @@
 import React, { useEffect, useState } from 'react';
 import { AcademyProgram } from '../types';
-import { ArrowRightIcon, CalendarIcon, CheckCircleIcon, MapPinIcon } from '../components/Icons';
+import { ArrowRightIcon, CalendarIcon, CheckCircleIcon, CopyIcon, MapPinIcon } from '../components/Icons';
 
-const formatRp = (n: number) => 'Rp' + n.toLocaleString('id-ID');
+const formatRp = (n: number) => 'Rp' + Number(n || 0).toLocaleString('id-ID');
+
+interface CheckoutReceipt {
+  registration_code: string;
+  program_title: string;
+  schedule_label: string;
+  package_type: string;
+  total_amount: number;
+  discount_amount: number;
+  full_name: string;
+  email: string;
+  payment: {
+    method: string;
+    bank_name: string;
+    account_number: string;
+    account_holder: string;
+    whatsapp_number: string;
+    verification_sla: string;
+  };
+}
 
 export const AcademyPage: React.FC = () => {
   const [programs, setPrograms] = useState<AcademyProgram[]>([]);
@@ -12,12 +31,13 @@ export const AcademyPage: React.FC = () => {
     full_name: '',
     email: '',
     whatsapp: '',
-    city: 'Makassar',
     package_type: 'Individu',
-    notes: '',
+    teammates: '',
+    promo_code: '',
   });
   const [submitting, setSubmitting] = useState(false);
-  const [successMsg, setSuccessMsg] = useState<string | null>(null);
+  const [receipt, setReceipt] = useState<CheckoutReceipt | null>(null);
+  const [copied, setCopied] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   useEffect(() => {
@@ -28,6 +48,15 @@ export const AcademyPage: React.FC = () => {
   }, []);
 
   const filtered = filter === 'all' ? programs : programs.filter((p) => p.category === filter);
+
+  const computeEstimatedTotal = (prog: AcademyProgram) => {
+    let base = prog.price;
+    if (form.package_type === 'Paket 3 Orang') {
+      base = prog.title.toLowerCase().includes('human capital') ? 375000 : prog.price * 3;
+    }
+    const discount = form.promo_code.trim().length >= 4 ? Math.round(base * 0.1) : 0;
+    return Math.max(0, base - discount);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -42,16 +71,31 @@ export const AcademyPage: React.FC = () => {
       });
       const data = await res.json();
       if (!res.ok) {
-        setErrorMsg(data.message || 'Gagal mengirim pendaftaran.');
+        setErrorMsg(data.message || 'Gagal membuat pesanan.');
       } else {
-        setSuccessMsg(`Pendaftaran berhasil! Kode: ${data.data.registration_code}`);
-        setForm({ full_name: '', email: '', whatsapp: '', city: 'Makassar', package_type: 'Individu', notes: '' });
+        setReceipt({
+          ...data.data,
+          full_name: form.full_name,
+          email: form.email,
+        });
       }
     } catch {
       setErrorMsg('Koneksi ke server Laravel gagal.');
     } finally {
       setSubmitting(false);
     }
+  };
+
+  const copyRek = (rek: string) => {
+    navigator.clipboard.writeText(rek.replace(/-/g, '')).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    });
+  };
+
+  const buildWaLink = (r: CheckoutReceipt) => {
+    const msg = `Halo Teman Karir! Aku sudah transfer untuk pesanan #${r.registration_code} (${r.program_title}) sebesar ${formatRp(r.total_amount)} atas nama ${r.full_name}. Ini bukti transfernya:`;
+    return `https://wa.me/${r.payment.whatsapp_number}?text=${encodeURIComponent(msg)}`;
   };
 
   return (
@@ -102,7 +146,6 @@ export const AcademyPage: React.FC = () => {
                 prog.is_featured ? 'ring-2 ring-tk-yellow' : ''
               }`}
             >
-              {/* Top Accent Bar */}
               <div className={`h-2 w-full ${prog.is_featured ? 'bg-tk-yellow' : 'bg-tk-navy'}`} />
 
               <div className="p-6 flex flex-col flex-1">
@@ -131,7 +174,6 @@ export const AcademyPage: React.FC = () => {
                 </ul>
               </div>
 
-              {/* Ticket-Stub Footer */}
               <div className="mt-auto bg-tk-cream/65 border-t border-dashed border-tk-navy/20 px-6 py-5">
                 <div className="flex items-baseline justify-between gap-2 mb-3.5">
                   <div>
@@ -153,13 +195,12 @@ export const AcademyPage: React.FC = () => {
                   type="button"
                   onClick={() => {
                     setSelected(prog);
-                    setSuccessMsg(null);
+                    setReceipt(null);
                     setErrorMsg(null);
+                    setForm({ full_name: '', email: '', whatsapp: '', package_type: 'Individu', teammates: '', promo_code: '' });
                   }}
                   className={`tk-btn w-full text-sm ${
-                    prog.is_featured
-                      ? 'bg-tk-navy text-tk-yellow'
-                      : 'bg-tk-yellow text-tk-navy'
+                    prog.is_featured ? 'bg-tk-navy text-tk-yellow' : 'bg-tk-yellow text-tk-navy'
                   }`}
                 >
                   <span>Daftar Sekarang</span>
@@ -176,9 +217,9 @@ export const AcademyPage: React.FC = () => {
           <div className="tk-surface bg-white max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto shadow-2xl">
             <div className="flex items-start justify-between gap-4 mb-4 pb-4 border-b border-tk-navy/10">
               <div>
-                <span className="text-xs font-extrabold uppercase text-[#B88900]">Pendaftaran Kelas</span>
+                <span className="text-xs font-extrabold uppercase text-[#B88900]">Checkout Ringkas · Tanpa Keranjang</span>
                 <h3 className="text-xl font-black text-tk-navy">{selected.title}</h3>
-                <p className="text-xs text-tk-ink mt-1">{selected.schedule_label} · {formatRp(selected.price)}</p>
+                <p className="text-xs text-tk-ink mt-1">{selected.schedule_label}</p>
               </div>
               <button
                 type="button"
@@ -189,10 +230,53 @@ export const AcademyPage: React.FC = () => {
               </button>
             </div>
 
-            {successMsg ? (
-              <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-500 text-emerald-900 text-sm font-semibold">
-                {successMsg}
-                <p className="mt-2 text-xs font-normal">Tim TemanKarir akan menghubungi WhatsApp kamu untuk konfirmasi jadwal dan pembayaran.</p>
+            {receipt ? (
+              <div className="space-y-4">
+                <div className="bg-tk-cream-soft border-2 border-tk-navy rounded-2xl p-5">
+                  <p className="text-xs font-extrabold text-emerald-700 uppercase">
+                    Pesanan #{receipt.registration_code} sudah tercatat
+                  </p>
+                  <h4 className="text-xl font-black text-tk-navy mt-1">Tinggal 2 langkah lagi</h4>
+
+                  <div className="mt-4 space-y-3">
+                    <div className="bg-white border border-tk-navy/20 rounded-xl p-4 flex gap-3">
+                      <span className="w-7 h-7 rounded-full bg-tk-navy text-tk-yellow font-black text-xs flex items-center justify-center shrink-0">1</span>
+                      <div className="text-xs text-tk-navy leading-relaxed">
+                        <p className="font-bold">Transfer {formatRp(receipt.total_amount)} ke {receipt.payment.bank_name}</p>
+                        <p className="text-lg font-black tracking-wide mt-0.5">{receipt.payment.account_number}</p>
+                        <p className="text-tk-ink">a.n. {receipt.payment.account_holder}</p>
+                        <button
+                          type="button"
+                          onClick={() => copyRek(receipt.payment.account_number)}
+                          className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-tk-navy text-xs font-bold hover:bg-tk-cream-soft"
+                        >
+                          <CopyIcon className="w-3.5 h-3.5" />
+                          {copied ? 'Nomor rekening tersalin' : 'Salin nomor rekening'}
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="bg-white border border-tk-navy/20 rounded-xl p-4 flex gap-3">
+                      <span className="w-7 h-7 rounded-full bg-tk-navy text-tk-yellow font-black text-xs flex items-center justify-center shrink-0">2</span>
+                      <div className="text-xs text-tk-navy leading-relaxed">
+                        <p className="font-bold">Kirim bukti transfer via WhatsApp.</p>
+                        <p className="text-tk-ink mt-0.5">Pesannya sudah kami siapkan, tinggal lampirkan foto bukti transfer.</p>
+                        <a
+                          href={buildWaLink(receipt)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-2.5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#25D366] text-tk-navy font-extrabold border border-tk-navy text-xs"
+                        >
+                          Kirim bukti transfer via WhatsApp
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p className="mt-3 text-[11px] text-tk-ink">
+                    Kami verifikasi {receipt.payment.verification_sla.toLowerCase()}. Invoice dan info kelas dikirim ke {receipt.email} dan WhatsApp kamu.
+                  </p>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-3">
@@ -200,28 +284,28 @@ export const AcademyPage: React.FC = () => {
                   <div className="p-3 rounded-xl bg-red-50 border border-red-400 text-red-800 text-xs font-semibold">{errorMsg}</div>
                 )}
                 <div>
-                  <label className="block text-xs font-bold text-tk-navy mb-1">Nama Lengkap *</label>
+                  <label className="block text-xs font-bold text-tk-navy mb-1">Email *</label>
                   <input
                     required
-                    type="text"
-                    value={form.full_name}
-                    onChange={(e) => setForm({ ...form, full_name: e.target.value })}
+                    type="email"
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
                     className="w-full border border-tk-navy/25 focus:border-tk-navy focus:outline-none rounded-xl px-3 py-2 text-sm"
                   />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-tk-navy mb-1">Email *</label>
+                    <label className="block text-xs font-bold text-tk-navy mb-1">Nama Lengkap *</label>
                     <input
                       required
-                      type="email"
-                      value={form.email}
-                      onChange={(e) => setForm({ ...form, email: e.target.value })}
+                      type="text"
+                      value={form.full_name}
+                      onChange={(e) => setForm({ ...form, full_name: e.target.value })}
                       className="w-full border border-tk-navy/25 focus:border-tk-navy focus:outline-none rounded-xl px-3 py-2 text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-tk-navy mb-1">WhatsApp *</label>
+                    <label className="block text-xs font-bold text-tk-navy mb-1">Nomor WhatsApp *</label>
                     <input
                       required
                       type="tel"
@@ -234,16 +318,7 @@ export const AcademyPage: React.FC = () => {
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-tk-navy mb-1">Kota Domisili</label>
-                    <input
-                      type="text"
-                      value={form.city}
-                      onChange={(e) => setForm({ ...form, city: e.target.value })}
-                      className="w-full border border-tk-navy/25 focus:border-tk-navy focus:outline-none rounded-xl px-3 py-2 text-sm"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-tk-navy mb-1">Paket</label>
+                    <label className="block text-xs font-bold text-tk-navy mb-1">Pilihan Paket</label>
                     <select
                       value={form.package_type}
                       onChange={(e) => setForm({ ...form, package_type: e.target.value })}
@@ -253,13 +328,46 @@ export const AcademyPage: React.FC = () => {
                       <option value="Paket 3 Orang">Paket 3 Orang</option>
                     </select>
                   </div>
+                  <div>
+                    <label className="block text-xs font-bold text-tk-navy mb-1">Kode Promo / Referral</label>
+                    <input
+                      type="text"
+                      placeholder="Opsional (diskon 10%)"
+                      value={form.promo_code}
+                      onChange={(e) => setForm({ ...form, promo_code: e.target.value })}
+                      className="w-full border border-tk-navy/25 focus:border-tk-navy focus:outline-none rounded-xl px-3 py-2 text-sm"
+                    />
+                  </div>
+                </div>
+                {form.package_type === 'Paket 3 Orang' && (
+                  <div>
+                    <label className="block text-xs font-bold text-tk-navy mb-1">Nama &amp; nomor WhatsApp 2 temanmu *</label>
+                    <input
+                      required
+                      type="text"
+                      placeholder="Contoh: Andi 0812xxxx, Sari 0813xxxx"
+                      value={form.teammates}
+                      onChange={(e) => setForm({ ...form, teammates: e.target.value })}
+                      className="w-full border border-tk-navy/25 focus:border-tk-navy focus:outline-none rounded-xl px-3 py-2 text-sm"
+                    />
+                  </div>
+                )}
+                <div className="p-3.5 rounded-xl bg-tk-cream/70 border border-tk-navy/10 text-xs space-y-1">
+                  <div className="flex justify-between font-bold text-tk-navy">
+                    <span>Metode Pembayaran</span>
+                    <span>Transfer Bank Mandiri (manual)</span>
+                  </div>
+                  <div className="flex justify-between font-black text-sm text-tk-navy pt-1 border-t border-tk-navy/10">
+                    <span>Total Bayar</span>
+                    <span>{formatRp(computeEstimatedTotal(selected))}</span>
+                  </div>
                 </div>
                 <button
                   type="submit"
                   disabled={submitting}
                   className="tk-btn w-full bg-tk-yellow text-tk-navy text-sm mt-2"
                 >
-                  {submitting ? 'Menyimpan...' : 'Kirim Pendaftaran'}
+                  {submitting ? 'Memproses Pesanan...' : 'Buat Pesanan'}
                 </button>
               </form>
             )}

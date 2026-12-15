@@ -1,8 +1,24 @@
 import React, { useEffect, useState } from 'react';
 import { CvAnalyzeResult, CvPackage } from '../types';
-import { CheckCircleIcon, FileTextIcon } from '../components/Icons';
+import { CheckCircleIcon, CopyIcon, FileTextIcon } from '../components/Icons';
 
-const formatRp = (n: number) => 'Rp' + n.toLocaleString('id-ID');
+const formatRp = (n: number) => 'Rp' + Number(n || 0).toLocaleString('id-ID');
+
+interface CvReceipt {
+  order_code: string;
+  package_name: string;
+  total_amount: number;
+  full_name: string;
+  email: string;
+  payment: {
+    method: string;
+    bank_name: string;
+    account_number: string;
+    account_holder: string;
+    whatsapp_number: string;
+    verification_sla: string;
+  };
+}
 
 export const CvPage: React.FC = () => {
   const [packages, setPackages] = useState<CvPackage[]>([]);
@@ -17,11 +33,10 @@ export const CvPage: React.FC = () => {
     email: '',
     whatsapp: '',
     target_role: '',
-    experience_level: 'Fresh Graduate',
-    current_cv_url: '',
-    notes: '',
+    promo_code: '',
   });
-  const [orderResult, setOrderResult] = useState<string | null>(null);
+  const [receipt, setReceipt] = useState<CvReceipt | null>(null);
+  const [copied, setCopied] = useState(false);
   const [orderError, setOrderError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -52,10 +67,15 @@ export const CvPage: React.FC = () => {
     }
   };
 
+  const activePkg = packages.find((p) => p.id === selectedPkg);
+  const estimatedTotal = activePkg
+    ? Math.max(0, activePkg.price - (orderForm.promo_code.trim().length >= 4 ? Math.round(activePkg.price * 0.1) : 0))
+    : 0;
+
   const handleOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     setOrderError(null);
-    setOrderResult(null);
+    setReceipt(null);
     const res = await fetch('/api/cv/order', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -69,17 +89,24 @@ export const CvPage: React.FC = () => {
     if (!res.ok) {
       setOrderError(data.message || 'Gagal membuat pesanan.');
     } else {
-      setOrderResult(`Pesanan CV berhasil dibuat! Kode: ${data.data.order_code}`);
-      setOrderForm({
-        full_name: '',
-        email: '',
-        whatsapp: '',
-        target_role: '',
-        experience_level: 'Fresh Graduate',
-        current_cv_url: '',
-        notes: '',
+      setReceipt({
+        ...data.data,
+        full_name: orderForm.full_name,
+        email: orderForm.email,
       });
     }
+  };
+
+  const copyRek = (rek: string) => {
+    navigator.clipboard.writeText(rek.replace(/-/g, '')).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    });
+  };
+
+  const buildWaLink = (r: CvReceipt) => {
+    const msg = `Halo Teman Karir! Aku sudah transfer untuk pesanan #${r.order_code} (${r.package_name}) sebesar ${formatRp(r.total_amount)} atas nama ${r.full_name}. Ini bukti transfernya:`;
+    return `https://wa.me/${r.payment.whatsapp_number}?text=${encodeURIComponent(msg)}`;
   };
 
   return (
@@ -87,12 +114,12 @@ export const CvPage: React.FC = () => {
       {/* Header */}
       <section className="tk-bg-grid border-b border-tk-navy/10 py-14 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
-          <span className="tk-pill mb-4">Program 02 · Teman Buat CV</span>
+          <span className="tk-pill mb-4">Program 02 · Teman Bikin CV</span>
           <h1 className="tk-h1 text-3xl sm:text-5xl text-tk-navy max-w-3xl">
             CV Lolos ATS &amp; <span className="tk-hl mt-1">Dilirik Rekruter.</span>
           </h1>
           <p className="mt-4 text-base sm:text-lg text-tk-ink max-w-2xl">
-            Banyak CV gugur sebelum dibaca HR bukan karena kandidatnya kurang mampu, tapi karena format dan kata kuncinya tidak terbaca sistem ATS.
+            Dapat 2 CV sekaligus (ATS + Design), dirapiin sama orang yang tiap hari nyortir CV. Kuota terbatas tiap minggu.
           </p>
         </div>
       </section>
@@ -124,7 +151,6 @@ export const CvPage: React.FC = () => {
       {/* Rust ATS Analyzer + Order Form */}
       <section className="py-14 px-4 sm:px-6 bg-white">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-          {/* Left: Dark-Header Tool Card */}
           <div className="tk-surface overflow-hidden">
             <div className="bg-tk-navy px-6 py-4 flex items-center justify-between">
               <div className="flex items-center gap-2.5 text-white">
@@ -195,11 +221,10 @@ export const CvPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Right: Packages & Order */}
           <div className="tk-surface p-6 sm:p-7">
             <h2 className="text-2xl font-black text-tk-navy">Pesan Jasa Bedah &amp; Buat CV</h2>
             <p className="text-sm text-tk-ink mt-1 mb-5">
-              Pilih paket di bawah, lalu isi data diri untuk dijadwalkan call dengan rekruter.
+              Pilih paket di bawah, lalu isi data diri untuk langsung masuk ke instruksi transfer Bank Mandiri.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-5">
@@ -232,22 +257,53 @@ export const CvPage: React.FC = () => {
               })}
             </div>
 
-            {packages.find((p) => p.id === selectedPkg) && (
+            {activePkg && (
               <ul className="mb-5 space-y-1.5 text-xs text-tk-navy font-medium bg-tk-cream/60 p-4 rounded-xl">
-                {packages
-                  .find((p) => p.id === selectedPkg)!
-                  .deliverables.map((d, i) => (
-                    <li key={i} className="flex items-center gap-2">
-                      <CheckCircleIcon className="w-4 h-4 text-[#B88900] shrink-0" />
-                      <span>{d}</span>
-                    </li>
-                  ))}
+                {activePkg.deliverables.map((d, i) => (
+                  <li key={i} className="flex items-center gap-2">
+                    <CheckCircleIcon className="w-4 h-4 text-[#B88900] shrink-0" />
+                    <span>{d}</span>
+                  </li>
+                ))}
               </ul>
             )}
 
-            {orderResult ? (
-              <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-500 text-emerald-900 text-sm font-semibold">
-                {orderResult}
+            {receipt ? (
+              <div className="bg-tk-cream-soft border-2 border-tk-navy rounded-2xl p-5 space-y-3">
+                <p className="text-xs font-extrabold text-emerald-700 uppercase">
+                  Pesanan #{receipt.order_code} sudah tercatat
+                </p>
+                <h4 className="text-lg font-black text-tk-navy">Tinggal 2 langkah lagi</h4>
+                <div className="bg-white border border-tk-navy/20 rounded-xl p-4 text-xs text-tk-navy space-y-1">
+                  <p className="font-bold">1. Transfer {formatRp(receipt.total_amount)} ke {receipt.payment.bank_name}</p>
+                  <p className="text-base font-black">{receipt.payment.account_number} <span className="font-normal text-tk-ink">a.n. {receipt.payment.account_holder}</span></p>
+                  <button
+                    type="button"
+                    onClick={() => copyRek(receipt.payment.account_number)}
+                    className="mt-1 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-tk-navy font-bold hover:bg-tk-cream-soft"
+                  >
+                    <CopyIcon className="w-3.5 h-3.5" />
+                    {copied ? 'Nomor rekening tersalin' : 'Salin nomor rekening'}
+                  </button>
+                </div>
+                <div className="bg-white border border-tk-navy/20 rounded-xl p-4 text-xs text-tk-navy">
+                  <p className="font-bold">2. Kirim bukti transfer via WhatsApp</p>
+                  <a
+                    href={buildWaLink(receipt)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#25D366] text-tk-navy font-extrabold border border-tk-navy"
+                  >
+                    Kirim bukti transfer via WhatsApp
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setReceipt(null)}
+                  className="text-xs font-bold text-tk-navy underline"
+                >
+                  Buat pesanan lagi
+                </button>
               </div>
             ) : (
               <form onSubmit={handleOrder} className="space-y-3">
@@ -255,6 +311,16 @@ export const CvPage: React.FC = () => {
                   <div className="p-3 rounded-xl bg-red-50 border border-red-400 text-red-800 text-xs font-semibold">{orderError}</div>
                 )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-bold text-tk-navy mb-1">Email *</label>
+                    <input
+                      required
+                      type="email"
+                      value={orderForm.email}
+                      onChange={(e) => setOrderForm({ ...orderForm, email: e.target.value })}
+                      className="w-full border border-tk-navy/25 focus:border-tk-navy focus:outline-none rounded-xl px-3 py-2 text-sm"
+                    />
+                  </div>
                   <div>
                     <label className="block text-xs font-bold text-tk-navy mb-1">Nama Lengkap *</label>
                     <input
@@ -265,25 +331,15 @@ export const CvPage: React.FC = () => {
                       className="w-full border border-tk-navy/25 focus:border-tk-navy focus:outline-none rounded-xl px-3 py-2 text-sm"
                     />
                   </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-tk-navy mb-1">WhatsApp *</label>
+                    <label className="block text-xs font-bold text-tk-navy mb-1">Nomor WhatsApp *</label>
                     <input
                       required
                       type="tel"
                       value={orderForm.whatsapp}
                       onChange={(e) => setOrderForm({ ...orderForm, whatsapp: e.target.value })}
-                      className="w-full border border-tk-navy/25 focus:border-tk-navy focus:outline-none rounded-xl px-3 py-2 text-sm"
-                    />
-                  </div>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-xs font-bold text-tk-navy mb-1">Email *</label>
-                    <input
-                      required
-                      type="email"
-                      value={orderForm.email}
-                      onChange={(e) => setOrderForm({ ...orderForm, email: e.target.value })}
                       className="w-full border border-tk-navy/25 focus:border-tk-navy focus:outline-none rounded-xl px-3 py-2 text-sm"
                     />
                   </div>
@@ -299,8 +355,22 @@ export const CvPage: React.FC = () => {
                     />
                   </div>
                 </div>
+                <div>
+                  <label className="block text-xs font-bold text-tk-navy mb-1">Kode Promo / Referral</label>
+                  <input
+                    type="text"
+                    placeholder="Opsional (diskon 10%)"
+                    value={orderForm.promo_code}
+                    onChange={(e) => setOrderForm({ ...orderForm, promo_code: e.target.value })}
+                    className="w-full border border-tk-navy/25 focus:border-tk-navy focus:outline-none rounded-xl px-3 py-2 text-sm"
+                  />
+                </div>
+                <div className="p-3.5 rounded-xl bg-tk-cream/70 border border-tk-navy/10 text-xs flex justify-between font-black text-tk-navy">
+                  <span>Transfer Bank Mandiri (manual)</span>
+                  <span>{formatRp(estimatedTotal)}</span>
+                </div>
                 <button type="submit" className="tk-btn w-full bg-tk-yellow text-tk-navy text-sm">
-                  Pesan Sekarang
+                  Beli Sekarang →
                 </button>
               </form>
             )}
