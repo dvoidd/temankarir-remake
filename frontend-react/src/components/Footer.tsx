@@ -16,9 +16,6 @@ export const Footer: React.FC = () => {
           <p className="text-sm text-slate-300 leading-relaxed max-w-md">
             Platform persiapan karir, pembelajaran langsung dari praktisi rekruter, optimasi CV ATS, dan info lowongan kerja terverifikasi.
           </p>
-          <p className="text-xs text-slate-400 mt-4">
-            Jl. Dr. Wahidin Sudirohusodo 1 No. 9, Makassar · Senin–Jumat 09.00–17.00 WITA
-          </p>
         </div>
 
         <div>
@@ -31,16 +28,15 @@ export const Footer: React.FC = () => {
         </div>
 
         <div>
-          <h4 className="font-extrabold text-tk-yellow text-xs uppercase tracking-wider mb-3">Kontak &amp; Stack</h4>
+          <h4 className="font-extrabold text-tk-yellow text-xs uppercase tracking-wider mb-3">Kontak</h4>
           <ul className="space-y-2 text-sm text-slate-200">
             <li>WhatsApp: +62 898-1561-995</li>
             <li>Instagram: @temankaririd</li>
-            <li className="text-xs text-slate-400 pt-2">Laravel + React + Rust + MySQL (Docker)</li>
           </ul>
         </div>
       </div>
       <div className="border-t border-slate-800 py-4 text-center text-xs text-slate-400">
-        © {new Date().getFullYear()} TemanKarir Remake — Dibangun dengan Laravel, React, Rust &amp; MySQL.
+        © {new Date().getFullYear()} TemanKarir. All rights reserved.
       </div>
     </footer>
   );
