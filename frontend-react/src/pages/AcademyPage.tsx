@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AcademyProgram } from '../types';
-import { CalendarIcon, CheckCircleIcon, MapPinIcon } from '../components/Icons';
+import { ArrowRightIcon, CalendarIcon, CheckCircleIcon, MapPinIcon } from '../components/Icons';
 
 const formatRp = (n: number) => 'Rp' + n.toLocaleString('id-ID');
 
@@ -56,7 +56,7 @@ export const AcademyPage: React.FC = () => {
 
   return (
     <div>
-      <section className="tk-bg-grid border-b-[3px] border-tk-navy py-14 px-4 sm:px-6">
+      <section className="tk-bg-grid border-b border-tk-navy/10 py-14 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
           <span className="tk-pill mb-4">Program 01 · Teman Karir Academy</span>
           <h1 className="tk-h1 text-3xl sm:text-5xl text-tk-navy max-w-3xl">
@@ -79,8 +79,10 @@ export const AcademyPage: React.FC = () => {
                 key={tab.id}
                 type="button"
                 onClick={() => setFilter(tab.id)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-tk-navy transition-colors ${
-                  filter === tab.id ? 'bg-tk-navy text-tk-yellow' : 'bg-white text-tk-navy hover:bg-tk-cream-soft'
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all ${
+                  filter === tab.id
+                    ? 'bg-tk-navy text-tk-yellow shadow-md'
+                    : 'bg-white text-tk-navy border border-tk-navy/15 hover:bg-tk-cream-soft'
                 }`}
               >
                 {tab.label}
@@ -90,44 +92,62 @@ export const AcademyPage: React.FC = () => {
         </div>
       </section>
 
+      {/* Ticket / Pass-Style Split Cards */}
       <section className="tk-bg-cream py-14 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 items-stretch">
           {filtered.map((prog) => (
             <div
               key={prog.id}
-              className={`tk-card-navy p-6 flex flex-col ${prog.is_featured ? 'bg-tk-cream-soft' : 'bg-white'}`}
+              className={`tk-surface tk-surface-hover overflow-hidden flex flex-col ${
+                prog.is_featured ? 'ring-2 ring-tk-yellow' : ''
+              }`}
             >
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="px-3 py-1 rounded-full bg-tk-navy text-tk-yellow text-[11px] font-extrabold uppercase">
-                  {prog.category}
-                </span>
-                <span className="text-xs font-bold text-tk-ink flex items-center gap-1">
-                  <MapPinIcon className="w-3.5 h-3.5" /> {prog.mode}
-                </span>
+              {/* Top Accent Bar */}
+              <div className={`h-2 w-full ${prog.is_featured ? 'bg-tk-yellow' : 'bg-tk-navy'}`} />
+
+              <div className="p-6 flex flex-col flex-1">
+                <div className="flex items-center justify-between gap-2 mb-3.5">
+                  <span className="px-3 py-1 rounded-lg bg-tk-navy text-tk-yellow text-[11px] font-bold uppercase tracking-wide">
+                    {prog.category}
+                  </span>
+                  <span className="text-xs font-semibold text-tk-ink flex items-center gap-1 bg-tk-cream px-2.5 py-1 rounded-lg">
+                    <MapPinIcon className="w-3.5 h-3.5 text-[#B88900]" /> {prog.mode}
+                  </span>
+                </div>
+
+                <h3 className="text-xl font-black text-tk-navy leading-snug">{prog.title}</h3>
+                <p className="mt-2 text-xs font-bold text-[#B88900] flex items-center gap-1.5">
+                  <CalendarIcon className="w-3.5 h-3.5 shrink-0" /> {prog.schedule_label}
+                </p>
+                <p className="mt-3 text-sm text-tk-ink leading-relaxed">{prog.summary}</p>
+
+                <ul className="mt-5 space-y-2 text-xs sm:text-sm text-tk-navy font-medium">
+                  {prog.highlights.map((h, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <CheckCircleIcon className="w-4 h-4 text-[#B88900] shrink-0 mt-0.5" />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <h3 className="text-xl font-black text-tk-navy leading-snug">{prog.title}</h3>
-              <p className="mt-2 text-xs font-bold text-[#B88900] flex items-center gap-1.5">
-                <CalendarIcon className="w-3.5 h-3.5" /> {prog.schedule_label}
-              </p>
-              <p className="mt-3 text-sm text-tk-ink leading-relaxed">{prog.summary}</p>
-
-              <ul className="mt-4 space-y-1.5 text-xs sm:text-sm text-tk-navy font-medium mb-5">
-                {prog.highlights.map((h, i) => (
-                  <li key={i} className="flex items-start gap-2">
-                    <CheckCircleIcon className="w-4 h-4 text-[#B88900] shrink-0 mt-0.5" />
-                    <span>{h}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-auto pt-4 border-t-2 border-dashed border-slate-300">
-                <div className="flex items-baseline gap-2 mb-3">
-                  <span className="text-2xl font-black text-tk-navy">{formatRp(prog.price)}</span>
-                  {prog.original_price && (
-                    <s className="text-xs font-semibold text-tk-ink">{formatRp(prog.original_price)}</s>
+              {/* Ticket-Stub Footer */}
+              <div className="mt-auto bg-tk-cream/65 border-t border-dashed border-tk-navy/20 px-6 py-5">
+                <div className="flex items-baseline justify-between gap-2 mb-3.5">
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-tk-ink block">Biaya Kelas</span>
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-2xl font-black text-tk-navy">{formatRp(prog.price)}</span>
+                      {prog.original_price && (
+                        <s className="text-xs font-semibold text-tk-ink/70">{formatRp(prog.original_price)}</s>
+                      )}
+                    </div>
+                  </div>
+                  {prog.price_note && (
+                    <span className="text-[11px] font-semibold text-tk-navy bg-tk-yellow/40 px-2.5 py-1 rounded-full">
+                      {prog.price_note}
+                    </span>
                   )}
-                  {prog.price_note && <span className="text-[11px] text-tk-ink">· {prog.price_note}</span>}
                 </div>
                 <button
                   type="button"
@@ -136,9 +156,14 @@ export const AcademyPage: React.FC = () => {
                     setSuccessMsg(null);
                     setErrorMsg(null);
                   }}
-                  className="tk-btn w-full bg-tk-yellow text-tk-navy text-sm"
+                  className={`tk-btn w-full text-sm ${
+                    prog.is_featured
+                      ? 'bg-tk-navy text-tk-yellow'
+                      : 'bg-tk-yellow text-tk-navy'
+                  }`}
                 >
-                  Daftar Sekarang
+                  <span>Daftar Sekarang</span>
+                  <ArrowRightIcon className="w-4 h-4" />
                 </button>
               </div>
             </div>
@@ -147,9 +172,9 @@ export const AcademyPage: React.FC = () => {
       </section>
 
       {selected && (
-        <div className="fixed inset-0 z-50 bg-tk-navy/70 flex items-center justify-center p-4">
-          <div className="tk-card-navy bg-white max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-start justify-between gap-4 mb-4">
+        <div className="fixed inset-0 z-50 bg-tk-navy/70 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="tk-surface bg-white max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div className="flex items-start justify-between gap-4 mb-4 pb-4 border-b border-tk-navy/10">
               <div>
                 <span className="text-xs font-extrabold uppercase text-[#B88900]">Pendaftaran Kelas</span>
                 <h3 className="text-xl font-black text-tk-navy">{selected.title}</h3>
@@ -158,21 +183,21 @@ export const AcademyPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="px-3 py-1 rounded-lg border-2 border-tk-navy text-xs font-bold"
+                className="px-3 py-1.5 rounded-lg bg-tk-cream text-tk-navy text-xs font-bold hover:bg-tk-yellow transition-colors"
               >
                 Tutup
               </button>
             </div>
 
             {successMsg ? (
-              <div className="p-4 rounded-xl bg-emerald-50 border-2 border-emerald-600 text-emerald-900 text-sm font-semibold">
+              <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-500 text-emerald-900 text-sm font-semibold">
                 {successMsg}
                 <p className="mt-2 text-xs font-normal">Tim TemanKarir akan menghubungi WhatsApp kamu untuk konfirmasi jadwal dan pembayaran.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-3">
                 {errorMsg && (
-                  <div className="p-3 rounded-xl bg-red-50 border-2 border-red-500 text-red-800 text-xs font-semibold">{errorMsg}</div>
+                  <div className="p-3 rounded-xl bg-red-50 border border-red-400 text-red-800 text-xs font-semibold">{errorMsg}</div>
                 )}
                 <div>
                   <label className="block text-xs font-bold text-tk-navy mb-1">Nama Lengkap *</label>
@@ -181,7 +206,7 @@ export const AcademyPage: React.FC = () => {
                     type="text"
                     value={form.full_name}
                     onChange={(e) => setForm({ ...form, full_name: e.target.value })}
-                    className="w-full border-2 border-tk-navy rounded-xl px-3 py-2 text-sm"
+                    className="w-full border border-tk-navy/25 focus:border-tk-navy focus:outline-none rounded-xl px-3 py-2 text-sm"
                   />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -192,7 +217,7 @@ export const AcademyPage: React.FC = () => {
                       type="email"
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="w-full border-2 border-tk-navy rounded-xl px-3 py-2 text-sm"
+                      className="w-full border border-tk-navy/25 focus:border-tk-navy focus:outline-none rounded-xl px-3 py-2 text-sm"
                     />
                   </div>
                   <div>
@@ -203,7 +228,7 @@ export const AcademyPage: React.FC = () => {
                       placeholder="08xx-xxxx-xxxx"
                       value={form.whatsapp}
                       onChange={(e) => setForm({ ...form, whatsapp: e.target.value })}
-                      className="w-full border-2 border-tk-navy rounded-xl px-3 py-2 text-sm"
+                      className="w-full border border-tk-navy/25 focus:border-tk-navy focus:outline-none rounded-xl px-3 py-2 text-sm"
                     />
                   </div>
                 </div>
@@ -214,7 +239,7 @@ export const AcademyPage: React.FC = () => {
                       type="text"
                       value={form.city}
                       onChange={(e) => setForm({ ...form, city: e.target.value })}
-                      className="w-full border-2 border-tk-navy rounded-xl px-3 py-2 text-sm"
+                      className="w-full border border-tk-navy/25 focus:border-tk-navy focus:outline-none rounded-xl px-3 py-2 text-sm"
                     />
                   </div>
                   <div>
@@ -222,7 +247,7 @@ export const AcademyPage: React.FC = () => {
                     <select
                       value={form.package_type}
                       onChange={(e) => setForm({ ...form, package_type: e.target.value })}
-                      className="w-full border-2 border-tk-navy rounded-xl px-3 py-2 text-sm bg-white"
+                      className="w-full border border-tk-navy/25 focus:border-tk-navy focus:outline-none rounded-xl px-3 py-2 text-sm bg-white"
                     >
                       <option value="Individu">Individu</option>
                       <option value="Paket 3 Orang">Paket 3 Orang</option>

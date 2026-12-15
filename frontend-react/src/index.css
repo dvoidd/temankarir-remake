@@ -21,16 +21,16 @@ body {
 
 .tk-bg-grid {
   background-color: #ffffff;
-  background-image: linear-gradient(#EFEFEF 1px, transparent 1px),
-    linear-gradient(90deg, #EFEFEF 1px, transparent 1px);
-  background-size: 72px 72px;
+  background-image: linear-gradient(#F2F3F7 1px, transparent 1px),
+    linear-gradient(90deg, #F2F3F7 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
 .tk-bg-gold {
   background-color: var(--tk-gold);
   background-image: linear-gradient(#D19500 1px, transparent 1px),
     linear-gradient(90deg, #D19500 1px, transparent 1px);
-  background-size: 72px 72px;
+  background-size: 64px 64px;
 }
 
 .tk-bg-navy {
@@ -38,7 +38,7 @@ body {
   color: #ffffff;
   background-image: linear-gradient(#161E34 1px, transparent 1px),
     linear-gradient(90deg, #161E34 1px, transparent 1px);
-  background-size: 72px 72px;
+  background-size: 64px 64px;
 }
 
 .tk-bg-cream {
@@ -47,10 +47,10 @@ body {
 
 .tk-h1 {
   font-weight: 900;
-  line-height: 1.02;
+  line-height: 1.05;
   text-transform: uppercase;
   letter-spacing: -0.02em;
-  text-shadow: 4px 4px 0 var(--tk-yellow);
+  text-shadow: 3px 3px 0 var(--tk-yellow);
 }
 
 .tk-hl {
@@ -59,18 +59,17 @@ body {
   color: #ffffff;
   font-style: italic;
   padding: 2px 16px;
-  transform: rotate(-1.5deg);
+  border-radius: 10px;
+  transform: rotate(-1deg);
   text-shadow: none;
-  box-shadow: 6px 6px 0 var(--tk-gold);
 }
 
 .tk-hl-gold {
   display: inline-block;
   background: var(--tk-yellow);
   color: var(--tk-navy);
-  border: 3px solid var(--tk-navy);
   padding: 2px 14px;
-  box-shadow: 4px 4px 0 var(--tk-navy);
+  border-radius: 10px;
 }
 
 .tk-pill {
@@ -79,9 +78,9 @@ body {
   gap: 6px;
   background: var(--tk-navy);
   color: var(--tk-yellow);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 12px;
-  letter-spacing: 1.4px;
+  letter-spacing: 1px;
   text-transform: uppercase;
   padding: 7px 16px;
   border-radius: 999px;
@@ -90,23 +89,21 @@ body {
 .tk-pill-gold {
   background: var(--tk-yellow);
   color: var(--tk-navy);
-  border: 2px solid var(--tk-navy);
 }
 
-.tk-card {
+.tk-surface {
   background: #ffffff;
   color: var(--tk-navy);
-  border: 3px solid var(--tk-navy);
-  border-radius: 20px;
-  box-shadow: 6px 6px 0 var(--tk-gold);
+  border: 1px solid rgba(13, 21, 48, 0.10);
+  border-radius: 22px;
+  box-shadow: 0 12px 32px -12px rgba(13, 21, 48, 0.09);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.tk-card-navy {
-  background: #ffffff;
-  color: var(--tk-navy);
-  border: 3px solid var(--tk-navy);
-  border-radius: 20px;
-  box-shadow: 6px 6px 0 var(--tk-navy);
+.tk-surface-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 44px -14px rgba(13, 21, 48, 0.15);
+  border-color: rgba(224, 168, 0, 0.65);
 }
 
 .tk-btn {
@@ -114,21 +111,20 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border: 2px solid var(--tk-navy);
-  border-radius: 999px;
-  font-weight: 800;
-  padding: 12px 24px;
-  box-shadow: 4px 4px 0 var(--tk-navy);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  border-radius: 14px;
+  font-weight: 700;
+  padding: 12px 22px;
+  box-shadow: 0 6px 16px -4px rgba(13, 21, 48, 0.16);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
   cursor: pointer;
 }
 
 .tk-btn:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 6px 6px 0 var(--tk-navy);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -6px rgba(13, 21, 48, 0.24);
+  filter: brightness(1.02);
 }
 
 .tk-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--tk-navy);
+  transform: translateY(0);
 }

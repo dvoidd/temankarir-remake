@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PlatformStats } from '../types';
-import { BriefcaseIcon, CheckCircleIcon, FileTextIcon, GraduationCapIcon } from '../components/Icons';
+import { ArrowRightIcon, BriefcaseIcon, CheckCircleIcon, FileTextIcon, GraduationCapIcon } from '../components/Icons';
 
 export const HomePage: React.FC = () => {
   const [stats, setStats] = useState<PlatformStats | null>(null);
@@ -16,7 +16,7 @@ export const HomePage: React.FC = () => {
   return (
     <div>
       {/* Hero */}
-      <section className="tk-bg-grid border-b-[3px] border-tk-navy py-16 md:py-24 px-4 sm:px-6">
+      <section className="tk-bg-grid border-b border-tk-navy/10 py-16 md:py-24 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
           <span className="tk-pill mb-5">Platform Karir Praktis · Makassar &amp; Nasional</span>
           <h1 className="tk-h1 text-4xl sm:text-6xl md:text-7xl text-tk-navy max-w-4xl">
@@ -30,7 +30,7 @@ export const HomePage: React.FC = () => {
             3 program utama untuk bantu langkah karirmu dari nol sampai diterima
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-4">
+          <div className="mt-8 flex flex-wrap gap-3.5">
             <Link to="/academy" className="tk-btn bg-tk-navy text-tk-yellow">
               <GraduationCapIcon className="w-5 h-5" />
               Jelajahi Academy
@@ -39,108 +39,149 @@ export const HomePage: React.FC = () => {
               <FileTextIcon className="w-5 h-5" />
               Buat CV ATS
             </Link>
-            <Link to="/cari-kerja" className="tk-btn bg-white text-tk-navy">
+            <Link to="/cari-kerja" className="tk-btn bg-white text-tk-navy border border-tk-navy/15">
               <BriefcaseIcon className="w-5 h-5" />
               Cari Lowongan
             </Link>
           </div>
 
+          {/* Unified Segmented Metric Strip */}
           {stats && (
-            <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="tk-card-navy p-4 bg-white">
-                <div className="text-2xl font-black text-tk-navy">{stats.academy_programs}</div>
-                <div className="text-xs font-semibold text-tk-ink uppercase tracking-wide">Program Academy</div>
-              </div>
-              <div className="tk-card-navy p-4 bg-tk-cream">
-                <div className="text-2xl font-black text-tk-navy">{stats.cv_packages}</div>
-                <div className="text-xs font-semibold text-tk-ink uppercase tracking-wide">Paket Bedah CV</div>
-              </div>
-              <div className="tk-card-navy p-4 bg-white">
-                <div className="text-2xl font-black text-tk-navy">{stats.active_jobs}</div>
-                <div className="text-xs font-semibold text-tk-ink uppercase tracking-wide">Loker Terverifikasi</div>
-              </div>
-              <div className="tk-card-navy p-4 bg-tk-yellow">
-                <div className="text-2xl font-black text-tk-navy">
-                  {stats.total_registrations + stats.total_cv_orders + stats.total_job_applications}
+            <div className="mt-12 tk-surface overflow-hidden grid grid-cols-2 md:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-tk-navy/10">
+              <div className="p-5 flex items-center gap-3.5">
+                <span className="w-2.5 h-10 rounded-full bg-tk-navy shrink-0" />
+                <div>
+                  <div className="text-2xl font-black text-tk-navy">{stats.academy_programs}</div>
+                  <div className="text-xs font-semibold text-tk-ink uppercase tracking-wide">Program Academy</div>
                 </div>
-                <div className="text-xs font-semibold text-tk-navy uppercase tracking-wide">Aktivitas Masuk</div>
+              </div>
+              <div className="p-5 flex items-center gap-3.5 bg-tk-cream/50">
+                <span className="w-2.5 h-10 rounded-full bg-tk-yellow shrink-0" />
+                <div>
+                  <div className="text-2xl font-black text-tk-navy">{stats.cv_packages}</div>
+                  <div className="text-xs font-semibold text-tk-ink uppercase tracking-wide">Paket Bedah CV</div>
+                </div>
+              </div>
+              <div className="p-5 flex items-center gap-3.5">
+                <span className="w-2.5 h-10 rounded-full bg-tk-gold shrink-0" />
+                <div>
+                  <div className="text-2xl font-black text-tk-navy">{stats.active_jobs}</div>
+                  <div className="text-xs font-semibold text-tk-ink uppercase tracking-wide">Loker Terverifikasi</div>
+                </div>
+              </div>
+              <div className="p-5 flex items-center gap-3.5 bg-tk-navy text-white">
+                <span className="w-2.5 h-10 rounded-full bg-tk-yellow shrink-0" />
+                <div>
+                  <div className="text-2xl font-black text-tk-yellow">
+                    {stats.total_registrations + stats.total_cv_orders + stats.total_job_applications}
+                  </div>
+                  <div className="text-xs font-semibold text-slate-300 uppercase tracking-wide">Aktivitas Masuk</div>
+                </div>
               </div>
             </div>
           )}
         </div>
       </section>
 
-      {/* 3 Program Utama */}
-      <section className="tk-bg-cream py-16 md:py-20 px-4 sm:px-6 border-b-[3px] border-tk-navy">
+      {/* 3 Program Utama — Split-Header Showcase Cards */}
+      <section className="tk-bg-cream py-16 md:py-20 px-4 sm:px-6 border-b border-tk-navy/10">
         <div className="max-w-6xl mx-auto">
-          <div className="mb-10">
-            <span className="tk-pill tk-pill-gold mb-3">3 Program Utama</span>
-            <h2 className="text-3xl sm:text-5xl font-black uppercase text-tk-navy leading-tight">
-              Pilih yang Kamu <span className="tk-hl-gold">Butuhkan Sekarang</span>
-            </h2>
+          <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span className="tk-pill tk-pill-gold mb-3">3 Program Utama</span>
+              <h2 className="text-3xl sm:text-5xl font-black uppercase text-tk-navy leading-tight">
+                Pilih yang Kamu <span className="tk-hl-gold">Butuhkan Sekarang</span>
+              </h2>
+            </div>
+            <p className="text-sm text-tk-ink max-w-sm">
+              Dirancang modular sesuai tahap karirmu—dari upgrade skill, optimasi CV, sampai melamar kerja.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7 items-stretch">
             {/* 1. Academy */}
-            <div className="tk-card-navy p-7 flex flex-col">
-              <div className="w-12 h-12 rounded-xl bg-tk-navy text-tk-yellow flex items-center justify-center mb-4">
-                <GraduationCapIcon className="w-6 h-6" />
+            <div className="tk-surface tk-surface-hover overflow-hidden flex flex-col">
+              <div className="bg-tk-navy text-white p-6 relative overflow-hidden">
+                <span className="absolute right-4 top-2 text-5xl font-black text-white/10 select-none">01</span>
+                <div className="w-11 h-11 rounded-xl bg-tk-yellow text-tk-navy flex items-center justify-center mb-3">
+                  <GraduationCapIcon className="w-5 h-5" />
+                </div>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-tk-yellow">Belajar Per Seri</span>
+                <h3 className="text-xl font-black text-white mt-0.5">Teman Karir Academy</h3>
               </div>
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#B88900]">01 · Belajar Per Seri</span>
-              <h3 className="text-2xl font-black text-tk-navy mt-1">Teman Karir Academy</h3>
-              <p className="text-sm text-tk-ink mt-3 leading-relaxed">
-                Kelas praktis bareng rekruter: TKA Online via Zoom, Roadshow Makassar, kelas privat 1-on-1, kelas rekaman, hingga Human Capital Series.
-              </p>
-              <ul className="mt-4 space-y-2 text-sm text-tk-navy font-medium mb-6">
-                <li className="flex items-center gap-2"><CheckCircleIcon className="w-4 h-4 text-[#B88900] shrink-0" /> Mulai Rp19.000 – Rp139.000</li>
-                <li className="flex items-center gap-2"><CheckCircleIcon className="w-4 h-4 text-[#B88900] shrink-0" /> Materi langsung praktik kerja</li>
-              </ul>
-              <div className="mt-auto">
-                <Link to="/academy" className="tk-btn w-full bg-tk-yellow text-tk-navy text-sm">
-                  Lihat Jadwal &amp; Daftar
-                </Link>
+              <div className="p-6 flex flex-col flex-1">
+                <p className="text-sm text-tk-ink leading-relaxed">
+                  Kelas praktis bareng rekruter: TKA Online via Zoom, Roadshow Makassar, kelas privat 1-on-1, kelas rekaman, hingga Human Capital Series.
+                </p>
+                <ul className="mt-5 space-y-2.5 text-sm text-tk-navy font-medium mb-7">
+                  <li className="flex items-center gap-2.5"><CheckCircleIcon className="w-4 h-4 text-[#B88900] shrink-0" /> Mulai Rp19.000 – Rp139.000</li>
+                  <li className="flex items-center gap-2.5"><CheckCircleIcon className="w-4 h-4 text-[#B88900] shrink-0" /> Materi langsung praktik kerja</li>
+                </ul>
+                <div className="mt-auto">
+                  <Link to="/academy" className="tk-btn w-full bg-tk-cream-soft text-tk-navy text-sm hover:bg-tk-yellow">
+                    <span>Lihat Jadwal &amp; Daftar</span>
+                    <ArrowRightIcon className="w-4 h-4" />
+                  </Link>
+                </div>
               </div>
             </div>
 
-            {/* 2. Teman Buat CV */}
-            <div className="tk-card p-7 bg-tk-yellow flex flex-col">
-              <div className="w-12 h-12 rounded-xl bg-tk-navy text-tk-yellow flex items-center justify-center mb-4">
-                <FileTextIcon className="w-6 h-6" />
+            {/* 2. Teman Buat CV (Featured) */}
+            <div className="tk-surface tk-surface-hover overflow-hidden flex flex-col ring-2 ring-tk-yellow">
+              <div className="bg-tk-yellow text-tk-navy p-6 relative overflow-hidden">
+                <span className="absolute right-4 top-2 text-5xl font-black text-tk-navy/10 select-none">02</span>
+                <div className="flex items-center justify-between mb-3">
+                  <div className="w-11 h-11 rounded-xl bg-tk-navy text-tk-yellow flex items-center justify-center">
+                    <FileTextIcon className="w-5 h-5" />
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-tk-navy text-tk-yellow text-[10px] font-extrabold uppercase tracking-wider">
+                    Populer
+                  </span>
+                </div>
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-tk-navy/80">Lolos Screening HR</span>
+                <h3 className="text-xl font-black text-tk-navy mt-0.5">Teman Buat CV</h3>
               </div>
-              <span className="text-xs font-extrabold uppercase tracking-wider text-tk-navy">02 · Lolos Screening HR</span>
-              <h3 className="text-2xl font-black text-tk-navy mt-1">Teman Buat CV</h3>
-              <p className="text-sm text-tk-navy/90 mt-3 leading-relaxed">
-                Konsultasi langsung dengan recruiter, lalu CV-mu disusun ulang menjadi 2 versi: CV ATS-Friendly + CV Design profesional.
-              </p>
-              <ul className="mt-4 space-y-2 text-sm text-tk-navy font-semibold mb-6">
-                <li className="flex items-center gap-2"><CheckCircleIcon className="w-4 h-4 shrink-0" /> Cek Skor CV ATS Gratis (Rust Engine)</li>
-                <li className="flex items-center gap-2"><CheckCircleIcon className="w-4 h-4 shrink-0" /> Promo Terbatas Rp49.000</li>
-              </ul>
-              <div className="mt-auto">
-                <Link to="/buat-cv" className="tk-btn w-full bg-tk-navy text-tk-yellow text-sm">
-                  Cek &amp; Buat CV Sekarang
-                </Link>
+              <div className="p-6 flex flex-col flex-1">
+                <p className="text-sm text-tk-ink leading-relaxed">
+                  Konsultasi langsung dengan recruiter, lalu CV-mu disusun ulang menjadi 2 versi: CV ATS-Friendly + CV Design profesional.
+                </p>
+                <ul className="mt-5 space-y-2.5 text-sm text-tk-navy font-medium mb-7">
+                  <li className="flex items-center gap-2.5"><CheckCircleIcon className="w-4 h-4 text-[#B88900] shrink-0" /> Cek Skor CV ATS Gratis (Rust Engine)</li>
+                  <li className="flex items-center gap-2.5"><CheckCircleIcon className="w-4 h-4 text-[#B88900] shrink-0" /> Promo Terbatas Rp49.000</li>
+                </ul>
+                <div className="mt-auto">
+                  <Link to="/buat-cv" className="tk-btn w-full bg-tk-navy text-tk-yellow text-sm">
+                    <span>Cek &amp; Buat CV Sekarang</span>
+                    <ArrowRightIcon className="w-4 h-4" />
+                  </Link>
+                </div>
               </div>
             </div>
 
             {/* 3. Teman Cari Kerja */}
-            <div className="tk-card-navy p-7 flex flex-col">
-              <div className="w-12 h-12 rounded-xl bg-tk-navy text-tk-yellow flex items-center justify-center mb-4">
-                <BriefcaseIcon className="w-6 h-6" />
+            <div className="tk-surface tk-surface-hover overflow-hidden flex flex-col">
+              <div className="bg-tk-cream-soft text-tk-navy p-6 border-b border-tk-navy/10 relative overflow-hidden">
+                <span className="absolute right-4 top-2 text-5xl font-black text-tk-navy/10 select-none">03</span>
+                <div className="w-11 h-11 rounded-xl bg-tk-navy-deep text-white flex items-center justify-center mb-3">
+                  <BriefcaseIcon className="w-5 h-5" />
+                </div>
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#B88900]">Info Loker Kredibel</span>
+                <h3 className="text-xl font-black text-tk-navy mt-0.5">Teman Cari Kerja</h3>
               </div>
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#B88900]">03 · Info Loker Kredibel</span>
-              <h3 className="text-2xl font-black text-tk-navy mt-1">Teman Cari Kerja</h3>
-              <p className="text-sm text-tk-ink mt-3 leading-relaxed">
-                Daftar lowongan Makassar, Sulawesi, dan kota besar lainnya yang sudah dicek rekruter. 100% gratis tanpa pungutan apa pun.
-              </p>
-              <ul className="mt-4 space-y-2 text-sm text-tk-navy font-medium mb-6">
-                <li className="flex items-center gap-2"><CheckCircleIcon className="w-4 h-4 text-[#B88900] shrink-0" /> Filter wilayah &amp; deadline cepat</li>
-                <li className="flex items-center gap-2"><CheckCircleIcon className="w-4 h-4 text-[#B88900] shrink-0" /> Panduan anti loker palsu</li>
-              </ul>
-              <div className="mt-auto">
-                <Link to="/cari-kerja" className="tk-btn w-full bg-white text-tk-navy text-sm">
-                  Cari Lowongan Kerja
-                </Link>
+              <div className="p-6 flex flex-col flex-1">
+                <p className="text-sm text-tk-ink leading-relaxed">
+                  Daftar lowongan Makassar, Sulawesi, dan kota besar lainnya yang sudah dicek rekruter. 100% gratis tanpa pungutan apa pun.
+                </p>
+                <ul className="mt-5 space-y-2.5 text-sm text-tk-navy font-medium mb-7">
+                  <li className="flex items-center gap-2.5"><CheckCircleIcon className="w-4 h-4 text-[#B88900] shrink-0" /> Filter wilayah &amp; deadline cepat</li>
+                  <li className="flex items-center gap-2.5"><CheckCircleIcon className="w-4 h-4 text-[#B88900] shrink-0" /> Panduan anti loker palsu</li>
+                </ul>
+                <div className="mt-auto">
+                  <Link to="/cari-kerja" className="tk-btn w-full bg-tk-cream-soft text-tk-navy text-sm hover:bg-tk-yellow">
+                    <span>Cari Lowongan Kerja</span>
+                    <ArrowRightIcon className="w-4 h-4" />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
