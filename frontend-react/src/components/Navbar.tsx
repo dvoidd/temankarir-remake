@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { CloseIcon, MenuIcon } from './Icons';
 
 export const Navbar: React.FC = () => {
   const { pathname } = useLocation();
@@ -13,18 +14,14 @@ export const Navbar: React.FC = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-[3px] border-tk-navy">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-tk-navy/10 shadow-sm">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-xl bg-tk-navy text-tk-yellow flex items-center justify-center font-black text-lg border-2 border-tk-navy shadow-[2px_2px_0_#FFC83D]">
-            TK
-          </div>
-          <div>
-            <span className="font-black text-lg tracking-tight text-tk-navy">TemanKarir</span>
-            <span className="hidden sm:inline-block ml-2 text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-tk-cream-soft border border-tk-navy text-tk-navy">
-              v2 Remake
-            </span>
-          </div>
+        <Link to="/" className="flex items-center group" onClick={() => setOpen(false)}>
+          <img
+            src="/logo-temankarir.png"
+            alt="TemanKarir"
+            className="h-9 sm:h-10 w-auto object-contain"
+          />
         </Link>
 
         <nav className="hidden md:flex items-center gap-1">
@@ -60,24 +57,24 @@ export const Navbar: React.FC = () => {
         <button
           type="button"
           onClick={() => setOpen(!open)}
-          className="md:hidden p-2 rounded-lg border-2 border-tk-navy text-tk-navy font-bold text-sm"
-          aria-label="Toggle menu"
+          className="md:hidden w-10 h-10 rounded-xl border border-tk-navy/15 bg-tk-cream/50 hover:bg-tk-yellow text-tk-navy flex items-center justify-center transition-colors"
+          aria-label={open ? 'Tutup menu' : 'Buka menu'}
         >
-          {open ? 'Tutup' : 'Menu'}
+          {open ? <CloseIcon className="w-5 h-5" /> : <MenuIcon className="w-5 h-5" />}
         </button>
       </div>
 
       {open && (
-        <div className="md:hidden border-t-2 border-tk-navy bg-tk-cream px-4 py-3 space-y-2">
+        <div className="md:hidden border-t border-tk-navy/10 bg-tk-cream px-4 py-3 space-y-2">
           {navItems.map((item) => (
             <Link
               key={item.to}
               to={item.to}
               onClick={() => setOpen(false)}
-              className={`block px-4 py-2.5 rounded-xl font-bold text-sm ${
+              className={`block px-4 py-2.5 rounded-xl font-bold text-sm transition-colors ${
                 pathname === item.to
                   ? 'bg-tk-navy text-tk-yellow'
-                  : 'bg-white border-2 border-tk-navy text-tk-navy'
+                  : 'bg-white border border-tk-navy/10 text-tk-navy hover:bg-tk-cream-soft'
               }`}
             >
               {item.label}

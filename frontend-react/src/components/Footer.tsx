@@ -6,11 +6,12 @@ export const Footer: React.FC = () => {
     <footer className="bg-tk-navy text-white border-t-4 border-tk-yellow">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
         <div className="md:col-span-2">
-          <div className="flex items-center gap-2.5 mb-3">
-            <div className="w-9 h-9 rounded-xl bg-tk-yellow text-tk-navy flex items-center justify-center font-black text-lg">
-              TK
-            </div>
-            <span className="font-black text-xl tracking-tight">TemanKarir</span>
+          <div className="inline-flex items-center bg-white px-3.5 py-2 rounded-xl mb-3">
+            <img
+              src="/logo-temankarir.png"
+              alt="TemanKarir"
+              className="h-8 w-auto object-contain"
+            />
           </div>
           <p className="text-sm text-slate-300 leading-relaxed max-w-md">
             Platform persiapan karir, pembelajaran langsung dari praktisi rekruter, optimasi CV ATS, dan info lowongan kerja terverifikasi.
