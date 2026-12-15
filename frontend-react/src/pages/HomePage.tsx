@@ -56,7 +56,7 @@ export const HomePage: React.FC = () => {
             <p className="text-xs font-extrabold uppercase tracking-wider text-[#B88900]">
               dari meja rekruter, bukan teori doang
             </p>
-            <p className="font-hand text-3xl text-tk-navy mt-1">Bareng Kak Yus!</p>
+            <p className="text-lg font-extrabold text-tk-navy mt-2">Bareng Kak Yus!</p>
             <p className="text-xs text-tk-ink mt-2 leading-relaxed">
               Pembayaran langsung via Transfer Bank Mandiri 174-008-156-1995 a.n. PT Teman Karir Indonesia &amp; konfirmasi WhatsApp.
             </p>
@@ -154,7 +154,7 @@ export const HomePage: React.FC = () => {
                   idx % 2 === 0 ? 'sm:border-r' : ''
                 } ${idx >= 2 ? 'sm:border-b-0' : ''}`}
               >
-                <span className="font-mono text-xs font-black text-[#B88900]">{item.num}</span>
+                <span className="font-extrabold text-xs text-[#B88900]">{item.num}</span>
                 <h3 className="text-lg font-black text-tk-navy mt-1.5">{item.title}</h3>
                 <p className="mt-2 text-sm text-tk-ink leading-relaxed">{item.desc}</p>
               </div>
@@ -205,7 +205,7 @@ export const HomePage: React.FC = () => {
       <section className="py-16 px-4 sm:px-6 bg-white border-b border-tk-navy/10">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-2xl mb-10">
-            <p className="font-hand text-2xl text-[#B88900]">makanya, yuk kenalan sama…</p>
+            <p className="text-sm font-bold text-[#B88900] tracking-wide">makanya, yuk kenalan sama...</p>
             <h2 className="tk-h1 text-3xl sm:text-5xl text-tk-navy mt-1">Program Teman Karir</h2>
           </div>
 
@@ -364,7 +364,7 @@ export const HomePage: React.FC = () => {
                   ['04', 'Fee 10% masuk ke saldo, dicairkan sebulan sekali'],
                 ].map(([n, t]) => (
                   <div key={n} className="bg-tk-cream/70 rounded-xl p-4">
-                    <span className="font-mono text-xs font-black text-[#B88900]">
+                    <span className="font-extrabold text-xs text-[#B88900]">
                       {n}
                     </span>
                     <p className="text-xs sm:text-sm font-medium text-tk-navy mt-1">{t}</p>

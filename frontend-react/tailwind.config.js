@@ -15,8 +15,7 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Poppins', 'sans-serif'],
-        hand: ['Caveat', 'cursive'],
+        sans: ['Poppins', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
         'tk-navy': '6px 6px 0 #0D1530',

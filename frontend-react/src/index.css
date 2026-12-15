@@ -46,22 +46,17 @@ body {
 }
 
 .tk-h1 {
-  font-weight: 900;
-  line-height: 1.05;
-  text-transform: uppercase;
+  font-weight: 800;
+  line-height: 1.1;
   letter-spacing: -0.02em;
-  text-shadow: 3px 3px 0 var(--tk-yellow);
 }
 
 .tk-hl {
   display: inline-block;
   background: var(--tk-navy);
   color: #ffffff;
-  font-style: italic;
-  padding: 2px 16px;
-  border-radius: 10px;
-  transform: rotate(-1deg);
-  text-shadow: none;
+  padding: 2px 14px;
+  border-radius: 8px;
 }
 
 .tk-hl-gold {
