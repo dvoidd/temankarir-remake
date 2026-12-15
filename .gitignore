@@ -1,0 +1,16 @@
+# Node / React
+frontend-react/node_modules/
+frontend-react/dist/
+
+# Laravel
+backend-laravel/vendor/
+backend-laravel/.env
+backend-laravel/storage/*.key
+backend-laravel/storage/logs/*.log
+backend-laravel/database/database.sqlite
+
+# Rust
+rust-engine/target/
+
+# OS
+.DS_Store

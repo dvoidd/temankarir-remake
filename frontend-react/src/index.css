@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --tk-navy: #0D1530;
+  --tk-navy-deep: #0B1F4D;
+  --tk-gold: #E0A800;
+  --tk-yellow: #FFC83D;
+  --tk-cream: #FFF8EC;
+  --tk-cream-soft: #FFF6D6;
+  --tk-ink: #4A5068;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--tk-navy);
+  background-color: #ffffff;
+  margin: 0;
+}
+
+.tk-bg-grid {
+  background-color: #ffffff;
+  background-image: linear-gradient(#EFEFEF 1px, transparent 1px),
+    linear-gradient(90deg, #EFEFEF 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.tk-bg-gold {
+  background-color: var(--tk-gold);
+  background-image: linear-gradient(#D19500 1px, transparent 1px),
+    linear-gradient(90deg, #D19500 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.tk-bg-navy {
+  background-color: var(--tk-navy);
+  color: #ffffff;
+  background-image: linear-gradient(#161E34 1px, transparent 1px),
+    linear-gradient(90deg, #161E34 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.tk-bg-cream {
+  background-color: var(--tk-cream);
+}
+
+.tk-h1 {
+  font-weight: 900;
+  line-height: 1.02;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  text-shadow: 4px 4px 0 var(--tk-yellow);
+}
+
+.tk-hl {
+  display: inline-block;
+  background: var(--tk-navy);
+  color: #ffffff;
+  font-style: italic;
+  padding: 2px 16px;
+  transform: rotate(-1.5deg);
+  text-shadow: none;
+  box-shadow: 6px 6px 0 var(--tk-gold);
+}
+
+.tk-hl-gold {
+  display: inline-block;
+  background: var(--tk-yellow);
+  color: var(--tk-navy);
+  border: 3px solid var(--tk-navy);
+  padding: 2px 14px;
+  box-shadow: 4px 4px 0 var(--tk-navy);
+}
+
+.tk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--tk-navy);
+  color: var(--tk-yellow);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  border-radius: 999px;
+}
+
+.tk-pill-gold {
+  background: var(--tk-yellow);
+  color: var(--tk-navy);
+  border: 2px solid var(--tk-navy);
+}
+
+.tk-card {
+  background: #ffffff;
+  color: var(--tk-navy);
+  border: 3px solid var(--tk-navy);
+  border-radius: 20px;
+  box-shadow: 6px 6px 0 var(--tk-gold);
+}
+
+.tk-card-navy {
+  background: #ffffff;
+  color: var(--tk-navy);
+  border: 3px solid var(--tk-navy);
+  border-radius: 20px;
+  box-shadow: 6px 6px 0 var(--tk-navy);
+}
+
+.tk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px solid var(--tk-navy);
+  border-radius: 999px;
+  font-weight: 800;
+  padding: 12px 24px;
+  box-shadow: 4px 4px 0 var(--tk-navy);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  cursor: pointer;
+}
+
+.tk-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 6px 6px 0 var(--tk-navy);
+}
+
+.tk-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--tk-navy);
+}

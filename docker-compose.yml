@@ -1,0 +1,65 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: temankarir-remake-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: temankarir_remake
+      MYSQL_USER: tkuser
+      MYSQL_PASSWORD: tkpass_remake
+      MYSQL_ROOT_PASSWORD: tkroot_remake
+    volumes:
+      - tk_mysql_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-utkuser", "-ptkpass_remake"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  laravel-api:
+    build:
+      context: ./backend-laravel
+    container_name: temankarir-remake-laravel
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      APP_NAME: TemanKarir
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: base64:TemanKarirRemakeKey2026ForDockerSetup12345=
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: temankarir_remake
+      DB_USERNAME: tkuser
+      DB_PASSWORD: tkpass_remake
+      SESSION_DRIVER: file
+      CACHE_STORE: file
+
+  rust-engine:
+    build:
+      context: ./rust-engine
+    container_name: temankarir-remake-rust
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: mysql://tkuser:tkpass_remake@mysql:3306/temankarir_remake
+
+  frontend:
+    build:
+      context: ./frontend-react
+    container_name: temankarir-remake-frontend
+    restart: unless-stopped
+    depends_on:
+      - laravel-api
+      - rust-engine
+    ports:
+      - "8086:80"
+
+volumes:
+  tk_mysql_data:
