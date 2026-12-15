@@ -35,6 +35,7 @@ export const CvPage: React.FC = () => {
     target_role: '',
     promo_code: '',
   });
+  const [paymentMethod, setPaymentMethod] = useState<'bacs'>('bacs');
   const [receipt, setReceipt] = useState<CvReceipt | null>(null);
   const [copied, setCopied] = useState(false);
   const [orderError, setOrderError] = useState<string | null>(null);
@@ -365,8 +366,42 @@ export const CvPage: React.FC = () => {
                     className="w-full border border-tk-navy/25 focus:border-tk-navy focus:outline-none rounded-xl px-3 py-2 text-sm"
                   />
                 </div>
-                <div className="p-3.5 rounded-xl bg-tk-cream/70 border border-tk-navy/10 text-xs flex justify-between font-black text-tk-navy">
-                  <span>Transfer Bank Mandiri (manual)</span>
+                <div className="space-y-2">
+                  <label className="block text-xs font-bold text-tk-navy">Metode Pembayaran *</label>
+                  <label
+                    className={`block rounded-xl border p-3.5 cursor-pointer transition-colors ${
+                      paymentMethod === 'bacs'
+                        ? 'border-tk-navy bg-tk-cream/70'
+                        : 'border-tk-navy/20 bg-white hover:bg-tk-cream/40'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <input
+                          type="radio"
+                          name="cv_payment_method"
+                          value="bacs"
+                          checked={paymentMethod === 'bacs'}
+                          onChange={() => setPaymentMethod('bacs')}
+                          className="accent-tk-navy w-4 h-4"
+                        />
+                        <span className="text-xs font-extrabold text-tk-navy">
+                          Transfer Bank Mandiri
+                        </span>
+                      </div>
+                      <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-tk-navy text-tk-yellow">
+                        Manual
+                      </span>
+                    </div>
+                    {paymentMethod === 'bacs' && (
+                      <p className="mt-2 pl-6 text-[11px] text-tk-ink leading-relaxed">
+                        Transfer langsung ke rekening Bank Mandiri PT Teman Karir Indonesia. Pesanan diproses setelah kirim bukti transfer via WhatsApp.
+                      </p>
+                    )}
+                  </label>
+                </div>
+                <div className="p-3.5 rounded-xl bg-tk-cream/70 border border-tk-navy/10 text-sm flex justify-between font-black text-tk-navy">
+                  <span>Total Bayar</span>
                   <span>{formatRp(estimatedTotal)}</span>
                 </div>
                 <button type="submit" className="tk-btn w-full bg-tk-yellow text-tk-navy text-sm">

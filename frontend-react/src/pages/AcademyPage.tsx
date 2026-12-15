@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AcademyProgram } from '../types';
-import { ArrowRightIcon, CalendarIcon, CheckCircleIcon, CopyIcon, MapPinIcon } from '../components/Icons';
+import { ArrowRightIcon, CalendarIcon, CheckCircleIcon, CloseIcon, CopyIcon, MapPinIcon } from '../components/Icons';
 
 const formatRp = (n: number) => 'Rp' + Number(n || 0).toLocaleString('id-ID');
 
@@ -35,6 +35,7 @@ export const AcademyPage: React.FC = () => {
     teammates: '',
     promo_code: '',
   });
+  const [paymentMethod, setPaymentMethod] = useState<'bacs'>('bacs');
   const [submitting, setSubmitting] = useState(false);
   const [receipt, setReceipt] = useState<CheckoutReceipt | null>(null);
   const [copied, setCopied] = useState(false);
@@ -224,9 +225,10 @@ export const AcademyPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="px-3 py-1.5 rounded-lg bg-tk-cream text-tk-navy text-xs font-bold hover:bg-tk-yellow transition-colors"
+                aria-label="Tutup"
+                className="w-9 h-9 rounded-xl bg-tk-cream text-tk-navy hover:bg-tk-yellow transition-colors flex items-center justify-center shrink-0"
               >
-                Tutup
+                <CloseIcon className="w-5 h-5" />
               </button>
             </div>
 
@@ -352,15 +354,43 @@ export const AcademyPage: React.FC = () => {
                     />
                   </div>
                 )}
-                <div className="p-3.5 rounded-xl bg-tk-cream/70 border border-tk-navy/10 text-xs space-y-1">
-                  <div className="flex justify-between font-bold text-tk-navy">
-                    <span>Metode Pembayaran</span>
-                    <span>Transfer Bank Mandiri (manual)</span>
-                  </div>
-                  <div className="flex justify-between font-black text-sm text-tk-navy pt-1 border-t border-tk-navy/10">
-                    <span>Total Bayar</span>
-                    <span>{formatRp(computeEstimatedTotal(selected))}</span>
-                  </div>
+                <div className="space-y-2">
+                  <label className="block text-xs font-bold text-tk-navy">Metode Pembayaran *</label>
+                  <label
+                    className={`block rounded-xl border p-3.5 cursor-pointer transition-colors ${
+                      paymentMethod === 'bacs'
+                        ? 'border-tk-navy bg-tk-cream/70'
+                        : 'border-tk-navy/20 bg-white hover:bg-tk-cream/40'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <input
+                          type="radio"
+                          name="payment_method"
+                          value="bacs"
+                          checked={paymentMethod === 'bacs'}
+                          onChange={() => setPaymentMethod('bacs')}
+                          className="accent-tk-navy w-4 h-4"
+                        />
+                        <span className="text-xs font-extrabold text-tk-navy">
+                          Transfer Bank Mandiri
+                        </span>
+                      </div>
+                      <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-tk-navy text-tk-yellow">
+                        Manual
+                      </span>
+                    </div>
+                    {paymentMethod === 'bacs' && (
+                      <p className="mt-2 pl-6 text-[11px] text-tk-ink leading-relaxed">
+                        Transfer langsung ke rekening Bank Mandiri PT Teman Karir Indonesia. Pesanan diproses setelah kirim bukti transfer via WhatsApp.
+                      </p>
+                    )}
+                  </label>
+                </div>
+                <div className="p-3.5 rounded-xl bg-tk-cream/70 border border-tk-navy/10 flex justify-between items-center font-black text-sm text-tk-navy">
+                  <span>Total Bayar</span>
+                  <span>{formatRp(computeEstimatedTotal(selected))}</span>
                 </div>
                 <button
                   type="submit"
