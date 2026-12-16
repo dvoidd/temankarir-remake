@@ -61,5 +61,23 @@ services:
     ports:
       - "8086:80"
 
+  mcp-server:
+    build:
+      context: ./mcp-server
+    container_name: temankarir-remake-mcp
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: tkuser
+      DB_PASSWORD: tkpass_remake
+      DB_NAME: temankarir_remake
+      MCP_PORT: 8087
+    ports:
+      - "8087:8087"
+
 volumes:
   tk_mysql_data:
