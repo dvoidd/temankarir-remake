@@ -1,27 +1,84 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PlatformStats } from '../types';
+import { AcademyProgram, CvPackage, PlatformStats } from '../types';
 import { ArrowRightIcon, AwardIcon, FileTextIcon, GraduationCapIcon, ShieldCheckIcon, UsersIcon } from '../components/Icons';
 
 const WA_ASK_URL =
   'https://wa.me/628981561995?text=' +
   encodeURIComponent('Halo Teman Karir! Aku mau tanya tentang program Teman Karir.');
 
+const formatShortPrice = (price: number) => {
+  if (price === 0) return 'Gratis';
+  if (price >= 1000 && price % 1000 === 0) return `${price / 1000}K`;
+  return `Rp${price.toLocaleString('id-ID')}`;
+};
+
 export const HomePage: React.FC = () => {
   const [stats, setStats] = useState<PlatformStats | null>(null);
+  const [academyList, setAcademyList] = useState<AcademyProgram[]>([]);
+  const [cvList, setCvList] = useState<CvPackage[]>([]);
 
   useEffect(() => {
     fetch('/api/rust/stats')
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => d && setStats(d))
       .catch(() => null);
+    fetch('/api/academy')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => Array.isArray(d?.data) && setAcademyList(d.data))
+      .catch(() => null);
+    fetch('/api/cv/packages')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => Array.isArray(d?.data) && setCvList(d.data))
+      .catch(() => null);
   }, []);
+
+  const dynamicPrograms = [
+    ...academyList
+      .filter((p) => p.status !== 'closed')
+      .map((p) => ({
+        key: `acad-${p.id}`,
+        badge: p.is_featured ? 'Unggulan · Academy' : `Academy · ${p.mode}`,
+        title: p.title,
+        desc: p.summary,
+        price: formatShortPrice(p.price),
+        originalPrice: p.original_price ? formatShortPrice(p.original_price) : null,
+        note: p.price_note || p.schedule_label,
+        to: '/academy',
+        cta: p.status === 'soon' ? 'Nantikan' : 'Daftar sekarang',
+        dark: p.is_featured,
+      })),
+    ...cvList.map((c) => ({
+      key: `cv-${c.id}`,
+      badge: c.is_popular ? 'Paling laris · CV' : 'Teman Bikin CV',
+      title: c.name,
+      desc: c.description,
+      price: formatShortPrice(c.price),
+      originalPrice: c.original_price ? formatShortPrice(c.original_price) : null,
+      note: c.turnaround,
+      to: '/buat-cv',
+      cta: 'Beli sekarang',
+      dark: false,
+    })),
+    {
+      key: 'jobs-talenika',
+      badge: 'Terhubung Talenika',
+      title: 'Teman Cari Kerja',
+      desc: `Info loker terverifikasi rekruter (${stats?.active_jobs ?? 5} posisi aktif) & lamar langsung lewat Talenika tanpa biaya.`,
+      price: 'Gratis',
+      originalPrice: null as string | null,
+      note: '100% Bebas Biaya',
+      to: '/cari-kerja',
+      cta: 'Lihat Loker',
+      dark: false,
+    },
+  ];
 
   return (
     <div className="bg-white text-tk-navy">
       {/* 1. HERO: Asymmetric Editorial Split */}
       <section className="tk-bg-grid border-b border-tk-navy/10 py-14 md:py-20 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+        <div className="w-full px-2 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
           <div className="lg:col-span-8">
             <span className="tk-pill mb-5">Human-first Career &amp; Talent Ecosystem</span>
             <h1 className="tk-h1 text-4xl sm:text-6xl md:text-[64px] text-tk-navy leading-[1.06]">
@@ -80,23 +137,27 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Typographic Running Text Ticker Strip */}
+      {/* Typographic Running Text Ticker Strip (Seamless Unlimited) */}
       <div className="tk-marquee-wrap bg-tk-navy text-tk-yellow py-3 overflow-hidden border-b border-tk-navy">
         <div className="tk-marquee-track text-[11px] sm:text-xs font-extrabold tracking-widest uppercase whitespace-nowrap">
-          {[0, 1].map((dup) => (
-            <div key={dup} className="flex items-center gap-6 pr-6">
-              <span>CV &amp; LINKEDIN</span>
-              <span className="text-white/45">•</span>
-              <span>LATIHAN INTERVIEW</span>
-              <span className="text-white/45">•</span>
-              <span>PSIKOTES</span>
-              <span className="text-white/45">•</span>
-              <span>CAREER COACHING</span>
-              <span className="text-white/45">•</span>
-              <span>INFO LOKER</span>
-              <span className="text-white/45">•</span>
-              <span>#TEMANSIAPKERJA</span>
-              <span className="text-white/45">•</span>
+          {[0, 1].map((half) => (
+            <div key={half} className="flex items-center shrink-0">
+              {[0, 1, 2, 3].map((rep) => (
+                <div key={rep} className="flex items-center gap-6 pr-6 shrink-0">
+                  <span>CV &amp; LINKEDIN</span>
+                  <span className="text-white/45">•</span>
+                  <span>LATIHAN INTERVIEW</span>
+                  <span className="text-white/45">•</span>
+                  <span>PSIKOTES</span>
+                  <span className="text-white/45">•</span>
+                  <span>CAREER COACHING</span>
+                  <span className="text-white/45">•</span>
+                  <span>INFO LOKER</span>
+                  <span className="text-white/45">•</span>
+                  <span>#TEMANSIAPKERJA</span>
+                  <span className="text-white/45">•</span>
+                </div>
+              ))}
             </div>
           ))}
         </div>
@@ -104,7 +165,7 @@ export const HomePage: React.FC = () => {
 
       {/* 2. SATU AKUN, SEMUA BEKAL: Editorial Numbered Index */}
       <section className="py-16 px-4 sm:px-6 bg-white border-b border-tk-navy/10">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="w-full px-2 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4">
             <span className="text-xs font-extrabold uppercase tracking-widest text-[#B88900]">
               satu akun, semua bekal
@@ -165,7 +226,7 @@ export const HomePage: React.FC = () => {
 
       {/* 3. TRAKSI & MITRA PERUSAHAAN */}
       <section className="tk-bg-cream py-14 px-4 sm:px-6 border-b border-tk-navy/10">
-        <div className="max-w-6xl mx-auto space-y-10">
+        <div className="w-full px-2 sm:px-6 lg:px-10 space-y-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 divide-y md:divide-y-0 md:divide-x divide-tk-navy/15">
             <div className="pt-4 md:pt-0 md:pr-6">
               <div className="text-4xl sm:text-5xl font-black text-tk-navy">600+</div>
@@ -201,148 +262,80 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. PROGRAM TEMAN KARIR (01 - 06 Varied Editorial Grid) */}
-      <section className="py-16 px-4 sm:px-6 bg-white border-b border-tk-navy/10">
-        <div className="max-w-6xl mx-auto">
-          <div className="max-w-2xl mb-10">
+      {/* 4. PROGRAM TEMAN KARIR (Dynamic from Admin Panel + Infinite Scroll) */}
+      <section className="py-16 bg-white border-b border-tk-navy/10 overflow-hidden">
+        <div className="w-full px-4 sm:px-8 lg:px-14 mb-10 flex flex-wrap items-end justify-between gap-4">
+          <div>
             <p className="text-sm font-bold text-[#B88900] tracking-wide">makanya, yuk kenalan sama...</p>
             <h2 className="tk-h1 text-3xl sm:text-5xl text-tk-navy mt-1">Program Teman Karir</h2>
           </div>
+          <p className="text-xs sm:text-sm font-semibold text-tk-ink">
+            Seluruh program &amp; kelas di bawah tampil otomatis dari database Panel Admin ({dynamicPrograms.length} program aktif).
+          </p>
+        </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* 01 */}
-            <div className="bg-tk-navy text-white rounded-2xl p-6 flex flex-col justify-between lg:col-span-2">
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-tk-yellow">01 · Paling dicari</span>
-                  <span className="text-xs text-slate-300">langsung dari rekruter beneran</span>
-                </div>
-                <h3 className="text-2xl sm:text-3xl font-black mt-3">Teman Karir Academy</h3>
-                <p className="mt-2 text-sm sm:text-base text-slate-200 max-w-xl leading-relaxed">
-                  Kelas karir per seri bareng Kak Yus: online via Zoom, offline di Makassar, sampai program intensif. Pilih topik yang kamu butuhkan.
-                </p>
+        <div className="tk-marquee-wrap overflow-hidden py-2">
+          <div className="tk-marquee-cards">
+            {[0, 1].map((half) => (
+              <div key={half} className="flex items-stretch gap-5 pr-5 shrink-0">
+                {dynamicPrograms.map((item, idx) => (
+                  <div
+                    key={`${half}-${item.key}-${idx}`}
+                    className={`w-[320px] sm:w-[370px] shrink-0 rounded-2xl p-6 flex flex-col justify-between border ${
+                      item.dark
+                        ? 'bg-tk-navy text-white border-tk-navy'
+                        : 'bg-white text-tk-navy border-tk-navy/15 shadow-sm'
+                    }`}
+                  >
+                    <div>
+                      <span
+                        className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase ${
+                          item.dark ? 'bg-tk-yellow text-tk-navy' : 'bg-tk-cream-soft text-tk-navy'
+                        }`}
+                      >
+                        {String(idx + 1).padStart(2, '0')} · {item.badge}
+                      </span>
+                      <h3 className={`text-xl font-black mt-3 leading-snug ${item.dark ? 'text-white' : 'text-tk-navy'}`}>
+                        {item.title}
+                      </h3>
+                      <p className={`mt-2 text-sm leading-relaxed line-clamp-3 ${item.dark ? 'text-slate-200' : 'text-tk-ink'}`}>
+                        {item.desc}
+                      </p>
+                    </div>
+                    <div className={`mt-6 pt-4 border-t flex items-center justify-between gap-2 ${item.dark ? 'border-white/15' : 'border-tk-navy/10'}`}
+                    >
+                      <div>
+                        <span className={`text-xl font-black ${item.dark ? 'text-tk-yellow' : 'text-tk-navy'}`}>
+                          {item.price}
+                        </span>{' '}
+                        {item.originalPrice && (
+                          <s className={`text-xs ${item.dark ? 'text-slate-400' : 'text-tk-ink'}`}>{item.originalPrice}</s>
+                        )}
+                        <div className={`text-[11px] font-medium ${item.dark ? 'text-slate-300' : 'text-tk-ink'}`}>
+                          {item.note}
+                        </div>
+                      </div>
+                      <Link
+                        to={item.to}
+                        className={`tk-btn text-xs px-3.5 py-2 shrink-0 ${
+                          item.dark ? 'bg-tk-yellow text-tk-navy' : 'bg-tk-navy text-tk-yellow'
+                        }`}
+                      >
+                        <span>{item.cta}</span>
+                        <ArrowRightIcon className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                ))}
               </div>
-              <div className="mt-6 pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
-                <div>
-                  <span className="text-xs text-slate-300">mulai </span>
-                  <span className="text-2xl font-black text-tk-yellow">29K</span>{' '}
-                  <s className="text-xs text-slate-400">99K</s>
-                  <span className="text-xs text-slate-300"> /seri</span>
-                </div>
-                <Link to="/academy" className="tk-btn bg-tk-yellow text-tk-navy text-xs">
-                  Lihat jadwal kelas <ArrowRightIcon className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-
-            {/* 02 */}
-            <div className="bg-tk-yellow text-tk-navy rounded-2xl p-6 flex flex-col justify-between">
-              <div>
-                <span className="inline-block px-2.5 py-0.5 rounded-full bg-tk-navy text-tk-yellow text-[11px] font-extrabold uppercase">
-                  02 · Baru
-                </span>
-                <h3 className="text-2xl font-black mt-3">Human Capital Series</h3>
-                <p className="mt-2 text-sm text-tk-navy/85 leading-relaxed">
-                  On Job Training Human Capital berbasis standar BNSP HR. 17, 22 &amp; 28 Des 2026, Makassar &amp; Zoom.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-tk-navy/15 flex items-center justify-between gap-2">
-                <span className="text-xl font-black">139K <span className="text-xs font-semibold">/orang</span></span>
-                <Link to="/academy" className="px-3.5 py-2 rounded-xl bg-tk-navy text-tk-yellow text-xs font-bold">
-                  Daftar sekarang
-                </Link>
-              </div>
-            </div>
-
-            {/* 03 */}
-            <div className="bg-tk-cream-soft border border-tk-navy/15 rounded-2xl p-6 flex flex-col justify-between">
-              <div>
-                <span className="text-xs font-extrabold uppercase tracking-wider text-[#B88900]">03 · 1-on-1</span>
-                <h3 className="text-xl font-black text-tk-navy mt-2">TKA Personal Class</h3>
-                <p className="mt-2 text-sm text-tk-ink leading-relaxed">
-                  Kelas privat via Zoom, cuma kamu dan Kak Yus. Jadwal fleksibel, bebas tanya tanpa malu.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-tk-navy/10 flex items-center justify-between gap-2">
-                <div>
-                  <span className="text-xl font-black text-tk-navy">99K</span>{' '}
-                  <s className="text-xs text-tk-ink">299K</s>
-                  <span className="text-xs text-tk-ink"> /sesi</span>
-                </div>
-                <Link to="/academy" className="text-xs font-extrabold text-tk-navy underline underline-offset-4">
-                  Daftar sekarang →
-                </Link>
-              </div>
-            </div>
-
-            {/* 04 */}
-            <div className="bg-white border-2 border-tk-navy rounded-2xl p-6 flex flex-col justify-between">
-              <div>
-                <span className="inline-block px-2.5 py-0.5 rounded-full bg-tk-cream-soft text-tk-navy text-[11px] font-extrabold uppercase">
-                  04 · Paling laris
-                </span>
-                <h3 className="text-xl font-black text-tk-navy mt-2">Teman Bikin CV</h3>
-                <p className="mt-2 text-sm text-tk-ink leading-relaxed">
-                  Dapat 2 CV sekaligus (ATS + Design), dirapiin sama orang yang tiap hari nyortir CV. Kuota terbatas tiap minggu.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-tk-navy/10 flex items-center justify-between gap-2">
-                <div>
-                  <span className="text-xl font-black text-tk-navy">49K</span>{' '}
-                  <s className="text-xs text-tk-ink">350K</s>
-                </div>
-                <Link to="/buat-cv" className="tk-btn bg-tk-yellow text-tk-navy text-xs px-3.5 py-2">
-                  Beli sekarang
-                </Link>
-              </div>
-            </div>
-
-            {/* 05 */}
-            <div className="bg-white border border-tk-navy/15 rounded-2xl p-6 flex flex-col justify-between">
-              <div>
-                <span className="text-xs font-extrabold uppercase tracking-wider text-[#B88900]">05</span>
-                <h3 className="text-xl font-black text-tk-navy mt-2">Teman Kelas</h3>
-                <p className="mt-2 text-sm text-tk-ink leading-relaxed">
-                  Kelas rekaman 9 topik siap kerja + worksheet. Tonton kapan aja sesuai ritme kamu.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-tk-navy/10 flex items-center justify-between gap-2">
-                <div>
-                  <span className="text-xl font-black text-tk-navy">19K</span>{' '}
-                  <s className="text-xs text-tk-ink">171K</s>
-                </div>
-                <Link to="/academy" className="text-xs font-extrabold text-tk-navy underline underline-offset-4">
-                  Lihat 9 topiknya →
-                </Link>
-              </div>
-            </div>
-
-            {/* 06 */}
-            <div className="bg-tk-cream border border-tk-navy/15 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6 lg:col-span-3">
-              <div className="max-w-2xl">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-[#B88900]">06 · Pintu masuk</span>
-                <h3 className="text-xl font-black text-tk-navy mt-1">Teman Karir KIT</h3>
-                <p className="mt-1.5 text-sm text-tk-ink leading-relaxed">
-                  Tools yang biasa dipakai rekruter: Teman Cari Kerja, Teman Cek Gaji, Teman Ngatur Duit, worksheet, bank pertanyaan interview, latihan psikotes.
-                </p>
-              </div>
-              <div className="flex items-center gap-4 shrink-0">
-                <div>
-                  <span className="text-2xl font-black text-tk-navy">15K</span>{' '}
-                  <s className="text-xs text-tk-ink">250K</s>
-                </div>
-                <Link to="/cari-kerja" className="tk-btn bg-tk-navy text-tk-yellow text-xs">
-                  Ambil KIT-nya
-                </Link>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* 5. TEMAN NGAJAK SUKSES & CUAN BARENG */}
       <section className="tk-bg-cream py-16 px-4 sm:px-6 border-b border-tk-navy/10">
-        <div className="max-w-6xl mx-auto space-y-12">
+        <div className="w-full px-2 sm:px-6 lg:px-10 space-y-12">
           <div className="bg-white border border-tk-navy/15 rounded-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div className="lg:col-span-5">
               <span className="text-xs font-extrabold uppercase tracking-widest text-[#B88900]">Program referral</span>
@@ -421,7 +414,7 @@ export const HomePage: React.FC = () => {
 
       {/* 6. KENAPA TEMANKARIR? */}
       <section className="py-16 px-4 sm:px-6 bg-white border-b border-tk-navy/10">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="w-full px-2 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5">
             <span className="text-xs font-extrabold uppercase tracking-widest text-[#B88900]">kenapa TemanKarir?</span>
             <h2 className="tk-h1 text-3xl sm:text-4xl text-tk-navy mt-2">
@@ -461,7 +454,7 @@ export const HomePage: React.FC = () => {
 
       {/* 7. TEMAN SUKSES (TESTIMONI) */}
       <section id="cerita" className="tk-bg-cream py-16 px-4 sm:px-6 border-b border-tk-navy/10">
-        <div className="max-w-6xl mx-auto">
+        <div className="w-full px-2 sm:px-6 lg:px-10">
           <div className="max-w-2xl mb-10">
             <span className="text-xs font-extrabold uppercase tracking-widest text-[#B88900]">Teman Sukses</span>
             <h2 className="tk-h1 text-3xl sm:text-4xl text-tk-navy mt-1">
@@ -546,7 +539,7 @@ export const HomePage: React.FC = () => {
 
       {/* 8. CTA AKHIR & LEGALITAS */}
       <section className="py-14 px-4 sm:px-6 bg-white">
-        <div className="max-w-6xl mx-auto bg-tk-yellow rounded-2xl p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="w-full px-2 sm:px-6 lg:px-10 bg-tk-yellow rounded-2xl p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
             <span className="text-xs font-extrabold uppercase tracking-wider text-tk-navy">
               Mau jadi Teman Sukses berikutnya?

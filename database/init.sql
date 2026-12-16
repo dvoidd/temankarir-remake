@@ -88,6 +88,8 @@ CREATE TABLE IF NOT EXISTS jobs (
     description TEXT NOT NULL,
     requirements JSON NOT NULL,
     is_verified BOOLEAN NOT NULL DEFAULT TRUE,
+    source VARCHAR(60) NOT NULL DEFAULT 'Talenika',
+    external_apply_url VARCHAR(255) NULL,
     status ENUM('active', 'expired') NOT NULL DEFAULT 'active',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );

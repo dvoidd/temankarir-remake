@@ -75,7 +75,7 @@ export const Navbar: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-tk-navy/10 shadow-sm">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div className="w-full px-4 sm:px-8 lg:px-14 h-16 flex items-center justify-between gap-4">
         <Link to="/" className="flex items-center shrink-0" onClick={() => setOpen(false)}>
           <img
             src="/logo-temankarir.png"

@@ -54,6 +54,8 @@ struct JobItem {
     description: String,
     requirements: serde_json::Value,
     is_verified: bool,
+    source: String,
+    external_apply_url: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -113,7 +115,7 @@ async fn search_jobs(
         _ => "id DESC",
     };
     let sql = format!(
-        "SELECT id, slug, title, company, location, region, work_type, work_mode, salary_range, DATE_FORMAT(deadline, '%Y-%m-%d') AS deadline, description, requirements, is_verified
+        "SELECT id, slug, title, company, location, region, work_type, work_mode, salary_range, DATE_FORMAT(deadline, '%Y-%m-%d') AS deadline, description, requirements, is_verified, source, external_apply_url
          FROM jobs WHERE status = 'active' ORDER BY {}",
         order_clause
     );
@@ -167,6 +169,8 @@ async fn search_jobs(
             description,
             requirements,
             is_verified: row.get::<i8, _>("is_verified") != 0,
+            source: row.try_get::<String, _>("source").unwrap_or_else(|_| "Talenika".to_string()),
+            external_apply_url: row.try_get::<Option<String>, _>("external_apply_url").unwrap_or(None),
         });
     }
 

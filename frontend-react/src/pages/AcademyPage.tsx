@@ -102,7 +102,7 @@ export const AcademyPage: React.FC = () => {
   return (
     <div>
       <section className="tk-bg-grid border-b border-tk-navy/10 py-14 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto">
+        <div className="w-full px-2 sm:px-6 lg:px-10">
           <span className="tk-pill mb-4">Program 01 · Teman Karir Academy</span>
           <h1 className="tk-h1 text-3xl sm:text-5xl text-tk-navy max-w-3xl">
             Belajar Karir Per Seri, <span className="tk-hl mt-1">Langsung Dari Rekruter.</span>
@@ -139,7 +139,7 @@ export const AcademyPage: React.FC = () => {
 
       {/* Ticket / Pass-Style Split Cards */}
       <section className="tk-bg-cream py-14 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 items-stretch">
+        <div className="w-full px-2 sm:px-6 lg:px-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 items-stretch">
           {filtered.map((prog) => (
             <div
               key={prog.id}

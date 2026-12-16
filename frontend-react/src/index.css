@@ -126,19 +126,28 @@ body {
 
 @keyframes tk-marquee {
   0% {
-    transform: translateX(0%);
+    transform: translate3d(0%, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 .tk-marquee-track {
   display: flex;
   width: max-content;
-  animation: tk-marquee 26s linear infinite;
+  will-change: transform;
+  animation: tk-marquee 24s linear infinite;
 }
 
-.tk-marquee-wrap:hover .tk-marquee-track {
+.tk-marquee-cards {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: tk-marquee 42s linear infinite;
+}
+
+.tk-marquee-wrap:hover .tk-marquee-track,
+.tk-marquee-wrap:hover .tk-marquee-cards {
   animation-play-state: paused;
 }

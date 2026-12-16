@@ -57,6 +57,7 @@ Route::prefix('admin')->group(function () {
 
     Route::get('/jobs', [AdminController::class, 'jobsIndex']);
     Route::post('/jobs', [AdminController::class, 'jobsStore']);
+    Route::post('/jobs/sync-talenika', [AdminController::class, 'jobsSyncTalenika']);
     Route::put('/jobs/{id}', [AdminController::class, 'jobsUpdate']);
     Route::delete('/jobs/{id}', [AdminController::class, 'jobsDestroy']);
     Route::get('/jobs/applications', [AdminController::class, 'jobApplications']);

@@ -48,6 +48,8 @@ export interface JobItem {
   description: string;
   requirements: string[];
   is_verified: boolean;
+  source?: string;
+  external_apply_url?: string | null;
   status?: 'active' | 'expired';
 }
 

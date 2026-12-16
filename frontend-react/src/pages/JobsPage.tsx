@@ -73,7 +73,7 @@ export const JobsPage: React.FC = () => {
   return (
     <div>
       <section className="tk-bg-grid border-b border-tk-navy/10 py-14 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto">
+        <div className="w-full px-2 sm:px-6 lg:px-10">
           <span className="tk-pill mb-4">Program 03 · Teman Cari Kerja</span>
           <h1 className="tk-h1 text-3xl sm:text-5xl text-tk-navy max-w-3xl">
             Lowongan Kerja yang <span className="tk-hl mt-1">Sudah Dicek Rekruter.</span>
@@ -125,7 +125,7 @@ export const JobsPage: React.FC = () => {
       </section>
 
       <section className="tk-bg-cream py-12 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto space-y-8">
+        <div className="w-full px-2 sm:px-6 lg:px-10 space-y-8">
           {loading ? (
             <div className="tk-surface p-8 text-center text-sm font-bold">Memuat lowongan via Rust Engine...</div>
           ) : jobs.length === 0 ? (
@@ -165,6 +165,11 @@ export const JobsPage: React.FC = () => {
                     </div>
 
                     <p className="text-sm text-tk-ink mt-3 leading-relaxed">{job.description}</p>
+                    {job.external_apply_url && (
+                      <p className="text-[11px] font-semibold text-tk-navy/70 mt-2">
+                        Sumber mitra: <span className="font-extrabold text-tk-navy">{job.source || 'Talenika'}</span> · Lamar gratis tanpa pungutan biaya
+                      </p>
+                    )}
                   </div>
 
                   <div className="pt-4 border-t border-tk-navy/10 flex flex-wrap items-center justify-between gap-3">
@@ -176,18 +181,30 @@ export const JobsPage: React.FC = () => {
                         <div className="font-bold text-tk-navy">{job.salary_range}</div>
                       )}
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedJob(job);
-                        setApplyMsg(null);
-                        setApplyErr(null);
-                      }}
-                      className="tk-btn bg-tk-yellow text-tk-navy text-xs px-4 py-2.5"
-                    >
-                      <span>Lamar Sekarang</span>
-                      <ArrowRightIcon className="w-3.5 h-3.5" />
-                    </button>
+                    {job.external_apply_url ? (
+                      <a
+                        href={job.external_apply_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="tk-btn bg-tk-yellow text-tk-navy text-xs px-4 py-2.5"
+                      >
+                        <span>Lamar via Talenika</span>
+                        <ArrowRightIcon className="w-3.5 h-3.5" />
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedJob(job);
+                          setApplyMsg(null);
+                          setApplyErr(null);
+                        }}
+                        className="tk-btn bg-tk-yellow text-tk-navy text-xs px-4 py-2.5"
+                      >
+                        <span>Lamar Sekarang</span>
+                        <ArrowRightIcon className="w-3.5 h-3.5" />
+                      </button>
+                    )}
                   </div>
                 </div>
               ))}

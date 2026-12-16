@@ -418,6 +418,8 @@ class AdminController extends Controller
             'requirements' => ['required', 'array', 'min:1'],
             'requirements.*' => ['string', 'max:255'],
             'is_verified' => ['boolean'],
+            'source' => ['nullable', 'string', 'max:60'],
+            'external_apply_url' => ['nullable', 'url', 'max:255'],
             'status' => ['required', 'in:active,expired'],
         ]);
 
@@ -434,6 +436,8 @@ class AdminController extends Controller
             'description' => $v['description'],
             'requirements' => json_encode(array_values($v['requirements'])),
             'is_verified' => $v['is_verified'] ?? true,
+            'source' => $v['source'] ?? 'Talenika',
+            'external_apply_url' => $v['external_apply_url'] ?? null,
             'status' => $v['status'],
             'created_at' => now(),
         ]);
@@ -464,6 +468,8 @@ class AdminController extends Controller
             'requirements' => ['required', 'array', 'min:1'],
             'requirements.*' => ['string', 'max:255'],
             'is_verified' => ['boolean'],
+            'source' => ['nullable', 'string', 'max:60'],
+            'external_apply_url' => ['nullable', 'url', 'max:255'],
             'status' => ['required', 'in:active,expired'],
         ]);
 
@@ -479,6 +485,8 @@ class AdminController extends Controller
             'description' => $v['description'],
             'requirements' => json_encode(array_values($v['requirements'])),
             'is_verified' => $v['is_verified'] ?? true,
+            'source' => $v['source'] ?? 'Talenika',
+            'external_apply_url' => $v['external_apply_url'] ?? null,
             'status' => $v['status'],
         ]);
 
@@ -496,6 +504,83 @@ class AdminController extends Controller
             return response()->json(['message' => 'Lowongan tidak ditemukan.'], 404);
         }
         return response()->json(['message' => 'Lowongan berhasil dihapus.']);
+    }
+
+    public function jobsSyncTalenika(Request $request): JsonResponse
+    {
+        if (!$this->authenticate($request)) {
+            return $this->unauthorized();
+        }
+
+        $ctx = stream_context_create(['http' => ['timeout' => 15, 'header' => "User-Agent: TemanKarirRemake/1.0\r\n"]]);
+        $raw = @file_get_contents('https://temankarir.id/wp-json/wp/v2/job-listings?per_page=50', false, $ctx);
+        if ($raw === false) {
+            return response()->json(['message' => 'Gagal mengambil data lowongan dari temankarir.id.'], 502);
+        }
+
+        $items = json_decode($raw, true);
+        if (!is_array($items)) {
+            return response()->json(['message' => 'Respons temankarir.id tidak valid.'], 502);
+        }
+
+        $synced = 0;
+        $created = 0;
+        foreach ($items as $item) {
+            $title = html_entity_decode(strip_tags((string) ($item['title']['rendered'] ?? '')), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            if ($title === '') {
+                continue;
+            }
+            $contentHtml = (string) ($item['content']['rendered'] ?? '');
+            preg_match('/https:\/\/talenika\.com\/[^"'<\s]+/i', $contentHtml, $m);
+            $talenikaUrl = $m[0] ?? null;
+            if (!$talenikaUrl) {
+                continue;
+            }
+
+            $plainDesc = trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($contentHtml), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+            $plainDesc = mb_substr($plainDesc, 0, 500);
+            $slug = (string) ($item['slug'] ?? $this->uniqueSlug('jobs', $title));
+
+            $existing = DB::table('jobs')
+                ->where('external_apply_url', $talenikaUrl)
+                ->orWhere('slug', $slug)
+                ->first();
+
+            if ($existing) {
+                DB::table('jobs')->where('id', $existing->id)->update([
+                    'source' => 'Talenika',
+                    'external_apply_url' => $talenikaUrl,
+                    'status' => 'active',
+                ]);
+                $synced++;
+            } else {
+                DB::table('jobs')->insert([
+                    'slug' => $this->uniqueSlug('jobs', $slug),
+                    'title' => $title,
+                    'company' => 'Mitra Talenika',
+                    'location' => 'Makassar / Indonesia',
+                    'region' => 'Makassar',
+                    'work_type' => 'Full-time',
+                    'work_mode' => 'On-site',
+                    'salary_range' => null,
+                    'deadline' => now()->addDays(30)->format('Y-m-d'),
+                    'description' => $plainDesc ?: 'Lowongan terverifikasi bersumber dari Talenika.',
+                    'requirements' => json_encode(['Lihat detail persyaratan di halaman Talenika']),
+                    'is_verified' => true,
+                    'source' => 'Talenika',
+                    'external_apply_url' => $talenikaUrl,
+                    'status' => 'active',
+                    'created_at' => now(),
+                ]);
+                $created++;
+            }
+        }
+
+        return response()->json([
+            'message' => "Sinkronisasi Talenika selesai: {$created} baru, {$synced} diperbarui.",
+            'created' => $created,
+            'updated' => $synced,
+        ]);
     }
 
     public function jobApplications(Request $request): JsonResponse

@@ -246,8 +246,8 @@ function createMcpServer() {
     },
     async ({ active_only, limit }) => {
       const jobSql = active_only
-        ? "SELECT id, slug, title, company, location, region, work_type, work_mode, salary_range, deadline, status FROM jobs WHERE status = 'active' ORDER BY id DESC"
-        : 'SELECT id, slug, title, company, location, region, work_type, work_mode, salary_range, deadline, status FROM jobs ORDER BY id DESC';
+        ? "SELECT id, slug, title, company, location, region, work_type, work_mode, salary_range, deadline, source, external_apply_url, status FROM jobs WHERE status = 'active' ORDER BY id DESC"
+        : 'SELECT id, slug, title, company, location, region, work_type, work_mode, salary_range, deadline, source, external_apply_url, status FROM jobs ORDER BY id DESC';
       const [jobs] = await pool.query(jobSql);
       const [applications] = await pool.query(
         'SELECT a.id, a.application_code, a.job_id, j.title AS job_title, a.full_name, a.email, a.whatsapp, a.status, a.created_at FROM job_applications a LEFT JOIN jobs j ON j.id = a.job_id ORDER BY a.id DESC LIMIT ?',
@@ -273,12 +273,14 @@ function createMcpServer() {
       requirements: z.array(z.string()).min(1),
       slug: z.string().max(150).optional(),
       is_verified: z.boolean().optional().default(true),
+      source: z.string().max(60).optional().default('Talenika'),
+      external_apply_url: z.string().url().max(255).optional(),
     },
     async (input) => {
       const finalSlug = input.slug || `${slugify(input.title)}-${Date.now().toString(36)}`;
       const [res] = await pool.query(
-        `INSERT INTO jobs (slug, title, company, location, region, work_type, work_mode, salary_range, deadline, description, requirements, is_verified, status)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'active')`,
+        `INSERT INTO jobs (slug, title, company, location, region, work_type, work_mode, salary_range, deadline, description, requirements, is_verified, source, external_apply_url, status)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'active')`,
         [
           finalSlug,
           input.title,
@@ -292,6 +294,8 @@ function createMcpServer() {
           input.description,
           JSON.stringify(input.requirements),
           input.is_verified ? 1 : 0,
+          input.source,
+          input.external_apply_url ?? null,
         ]
       );
       return jsonResult({ created: true, id: res.insertId, slug: finalSlug });

@@ -95,6 +95,8 @@ export const AdminPage: React.FC = () => {
     description: '',
     requirementsText: '',
     is_verified: true,
+    source: 'Talenika',
+    external_apply_url: '',
     status: 'active' as 'active' | 'expired',
   });
 
@@ -412,6 +414,8 @@ export const AdminPage: React.FC = () => {
         description: item.description,
         requirementsText: (item.requirements || []).join('\n'),
         is_verified: item.is_verified,
+        source: item.source || 'Talenika',
+        external_apply_url: item.external_apply_url || '',
         status: item.status || 'active',
       });
     } else {
@@ -427,6 +431,8 @@ export const AdminPage: React.FC = () => {
         description: '',
         requirementsText: '',
         is_verified: true,
+        source: 'Talenika',
+        external_apply_url: 'https://talenika.com/jobs',
         status: 'active',
       });
     }
@@ -455,6 +461,8 @@ export const AdminPage: React.FC = () => {
       description: jForm.description,
       requirements,
       is_verified: jForm.is_verified,
+      source: jForm.source || 'Talenika',
+      external_apply_url: jForm.external_apply_url.trim() || null,
       status: jForm.status,
     };
     try {
@@ -475,6 +483,16 @@ export const AdminPage: React.FC = () => {
       loadAll();
     } catch (err) {
       notify('err', err instanceof Error ? err.message : 'Gagal menyimpan lowongan.');
+    }
+  };
+
+  const syncTalenikaJobs = async () => {
+    try {
+      const res = await apiFetch('/api/admin/jobs/sync-talenika', { method: 'POST' });
+      notify('ok', res.message || 'Sinkronisasi Talenika selesai.');
+      loadAll();
+    } catch (err) {
+      notify('err', err instanceof Error ? err.message : 'Gagal sinkronisasi Talenika.');
     }
   };
 
@@ -568,7 +586,7 @@ export const AdminPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-tk-grid py-8 px-4 sm:px-6">
-      <div className="max-w-6xl mx-auto space-y-6">
+      <div className="w-full px-2 sm:px-6 lg:px-10 space-y-6">
         {toast && (
           <div
             className={`fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-lg text-sm font-bold border ${
@@ -894,9 +912,14 @@ export const AdminPage: React.FC = () => {
                 </button>
               </div>
               {jobsSub === 'jobs' && (
-                <button type="button" onClick={() => openJobModal(null)} className="tk-btn bg-tk-navy text-tk-yellow text-xs px-4 py-2 inline-flex items-center gap-1.5">
-                  <PlusIcon className="w-4 h-4" /> Tambah Lowongan
-                </button>
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" onClick={syncTalenikaJobs} className="px-3.5 py-2 rounded-xl border border-tk-navy/20 bg-white text-tk-navy text-xs font-bold hover:bg-tk-cream-soft">
+                    Sync Talenika (temankarir.id)
+                  </button>
+                  <button type="button" onClick={() => openJobModal(null)} className="tk-btn bg-tk-navy text-tk-yellow text-xs px-4 py-2 inline-flex items-center gap-1.5">
+                    <PlusIcon className="w-4 h-4" /> Tambah Lowongan
+                  </button>
+                </div>
               )}
             </div>
 
@@ -1186,6 +1209,16 @@ export const AdminPage: React.FC = () => {
               <div>
                 <label className="block font-bold text-tk-navy mb-1">Kualifikasi (1 poin per baris)</label>
                 <textarea required rows={3} value={jForm.requirementsText} onChange={(e) => setJForm({ ...jForm, requirementsText: e.target.value })} className="w-full px-3 py-2 rounded-lg border border-tk-navy/20" />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-bold text-tk-navy mb-1">Sumber Mitra</label>
+                  <input value={jForm.source} onChange={(e) => setJForm({ ...jForm, source: e.target.value })} placeholder="Talenika" className="w-full px-3 py-2 rounded-lg border border-tk-navy/20" />
+                </div>
+                <div>
+                  <label className="block font-bold text-tk-navy mb-1">URL Lamar Talenika</label>
+                  <input type="url" value={jForm.external_apply_url} onChange={(e) => setJForm({ ...jForm, external_apply_url: e.target.value })} placeholder="https://talenika.com/jobs?jobId=..." className="w-full px-3 py-2 rounded-lg border border-tk-navy/20" />
+                </div>
               </div>
               <label className="flex items-center gap-2 font-bold text-tk-navy pt-1">
                 <input type="checkbox" checked={jForm.is_verified} onChange={(e) => setJForm({ ...jForm, is_verified: e.target.checked })} />
