@@ -160,17 +160,16 @@ body {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: tk-marquee 24s linear infinite;
+  animation: tk-marquee 38s linear infinite;
 }
 
 .tk-marquee-cards {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: tk-marquee 42s linear infinite;
+  animation: tk-marquee 65s linear infinite;
 }
 
-.tk-marquee-wrap:hover .tk-marquee-track,
 .tk-marquee-wrap:hover .tk-marquee-cards {
   animation-play-state: paused;
 }
