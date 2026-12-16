@@ -113,8 +113,8 @@ export const CvPage: React.FC = () => {
   return (
     <div>
       {/* Header */}
-      <section className="tk-bg-grid border-b border-tk-navy/10 py-14 px-4 sm:px-6">
-        <div className="w-full px-2 sm:px-6 lg:px-10">
+      <section className="tk-bg-grid border-b border-tk-navy/10 py-14 ">
+        <div className="tk-container">
           <span className="tk-pill mb-4">Program 02 · Teman Bikin CV</span>
           <h1 className="tk-h1 text-3xl sm:text-5xl text-tk-navy max-w-3xl">
             CV Lolos ATS &amp; <span className="tk-hl mt-1">Dilirik Rekruter.</span>
@@ -126,8 +126,9 @@ export const CvPage: React.FC = () => {
       </section>
 
       {/* Unified Split-Comparison Board */}
-      <section className="tk-bg-cream py-12 px-4 sm:px-6 border-b border-tk-navy/10">
-        <div className="w-full px-2 sm:px-6 lg:px-10 tk-surface overflow-hidden grid grid-cols-1 md:grid-cols-2">
+      <section className="bg-white border-b border-tk-navy/10 py-10">
+        <div className="tk-container">
+          <div className="tk-surface overflow-hidden grid grid-cols-1 md:grid-cols-2">
           <div className="p-7 sm:p-8 bg-white">
             <span className="px-3 py-1 rounded-full bg-red-100 text-red-800 text-xs font-extrabold uppercase">Sebelum</span>
             <h3 className="text-xl font-black text-tk-navy mt-3">Data Berlebihan &amp; Deskripsi Pasif</h3>
@@ -146,12 +147,13 @@ export const CvPage: React.FC = () => {
               <li className="flex items-start gap-2.5"><CheckCircleIcon className="w-4 h-4 text-tk-yellow mt-0.5 shrink-0" /> Dapat 2 file: CV ATS-Friendly (Word/PDF) + CV Design profesional.</li>
             </ul>
           </div>
+          </div>
         </div>
       </section>
 
       {/* Rust ATS Analyzer + Order Form */}
-      <section className="py-14 px-4 sm:px-6 bg-white">
-        <div className="w-full px-2 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+      <section className="py-14  bg-white">
+        <div className="tk-container grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
           <div className="tk-surface overflow-hidden">
             <div className="bg-tk-navy px-6 py-4 flex items-center justify-between">
               <div className="flex items-center gap-2.5 text-white">

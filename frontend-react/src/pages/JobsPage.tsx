@@ -72,8 +72,8 @@ export const JobsPage: React.FC = () => {
 
   return (
     <div>
-      <section className="tk-bg-grid border-b border-tk-navy/10 py-14 px-4 sm:px-6">
-        <div className="w-full px-2 sm:px-6 lg:px-10">
+      <section className="tk-bg-grid border-b border-tk-navy/10 py-14 ">
+        <div className="tk-container">
           <span className="tk-pill mb-4">Program 03 · Teman Cari Kerja</span>
           <h1 className="tk-h1 text-3xl sm:text-5xl text-tk-navy max-w-3xl">
             Lowongan Kerja yang <span className="tk-hl mt-1">Sudah Dicek Rekruter.</span>
@@ -124,8 +124,8 @@ export const JobsPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="tk-bg-cream py-12 px-4 sm:px-6">
-        <div className="w-full px-2 sm:px-6 lg:px-10 space-y-8">
+      <section className="tk-bg-cream py-12 ">
+        <div className="tk-container space-y-8">
           {loading ? (
             <div className="tk-surface p-8 text-center text-sm font-bold">Memuat lowongan via Rust Engine...</div>
           ) : jobs.length === 0 ? (

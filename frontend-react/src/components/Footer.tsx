@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 export const Footer: React.FC = () => {
   return (
     <footer className="bg-tk-navy text-white border-t-4 border-tk-yellow">
-      <div className="w-full px-4 sm:px-8 lg:px-14 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div className="tk-container py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
         <div className="md:col-span-2">
           <div className="inline-flex items-center bg-white px-3.5 py-2 rounded-xl mb-3">
             <img

@@ -585,8 +585,8 @@ export const AdminPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-tk-grid py-8 px-4 sm:px-6">
-      <div className="w-full px-2 sm:px-6 lg:px-10 space-y-6">
+    <div className="min-h-screen bg-tk-grid py-8">
+      <div className="tk-container space-y-6">
         {toast && (
           <div
             className={`fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-lg text-sm font-bold border ${

@@ -19,6 +19,29 @@ body {
   margin: 0;
 }
 
+.tk-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .tk-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tk-container {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
 .tk-bg-grid {
   background-color: #ffffff;
   background-image: linear-gradient(#F2F3F7 1px, transparent 1px),

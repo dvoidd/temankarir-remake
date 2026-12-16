@@ -77,8 +77,8 @@ export const HomePage: React.FC = () => {
   return (
     <div className="bg-white text-tk-navy">
       {/* 1. HERO: Asymmetric Editorial Split */}
-      <section className="tk-bg-grid border-b border-tk-navy/10 py-14 md:py-20 px-4 sm:px-6">
-        <div className="w-full px-2 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+      <section className="tk-bg-grid border-b border-tk-navy/10 py-14 md:py-20">
+        <div className="tk-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
           <div className="lg:col-span-8">
             <span className="tk-pill mb-5">Human-first Career &amp; Talent Ecosystem</span>
             <h1 className="tk-h1 text-4xl sm:text-6xl md:text-[64px] text-tk-navy leading-[1.06]">
@@ -164,8 +164,8 @@ export const HomePage: React.FC = () => {
       </div>
 
       {/* 2. SATU AKUN, SEMUA BEKAL: Editorial Numbered Index */}
-      <section className="py-16 px-4 sm:px-6 bg-white border-b border-tk-navy/10">
-        <div className="w-full px-2 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <section className="py-16 bg-white border-b border-tk-navy/10">
+        <div className="tk-container grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4">
             <span className="text-xs font-extrabold uppercase tracking-widest text-[#B88900]">
               satu akun, semua bekal
@@ -225,8 +225,8 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 3. TRAKSI & MITRA PERUSAHAAN */}
-      <section className="tk-bg-cream py-14 px-4 sm:px-6 border-b border-tk-navy/10">
-        <div className="w-full px-2 sm:px-6 lg:px-10 space-y-10">
+      <section className="tk-bg-cream py-14 border-b border-tk-navy/10">
+        <div className="tk-container space-y-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 divide-y md:divide-y-0 md:divide-x divide-tk-navy/15">
             <div className="pt-4 md:pt-0 md:pr-6">
               <div className="text-4xl sm:text-5xl font-black text-tk-navy">600+</div>
@@ -264,14 +264,14 @@ export const HomePage: React.FC = () => {
 
       {/* 4. PROGRAM TEMAN KARIR (Dynamic from Admin Panel + Infinite Scroll) */}
       <section className="py-16 bg-white border-b border-tk-navy/10 overflow-hidden">
-        <div className="w-full px-4 sm:px-8 lg:px-14 mb-10 flex flex-wrap items-end justify-between gap-4">
+        <div className="tk-container mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-sm font-bold text-[#B88900] tracking-wide">makanya, yuk kenalan sama...</p>
             <h2 className="tk-h1 text-3xl sm:text-5xl text-tk-navy mt-1">Program Teman Karir</h2>
           </div>
-          <p className="text-xs sm:text-sm font-semibold text-tk-ink">
-            Seluruh program &amp; kelas di bawah tampil otomatis dari database Panel Admin ({dynamicPrograms.length} program aktif).
-          </p>
+          <Link to="/academy" className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-tk-navy hover:text-[#B88900] transition-colors">
+            Lihat semua program ({dynamicPrograms.length}) <ArrowRightIcon className="w-4 h-4" />
+          </Link>
         </div>
 
         <div className="tk-marquee-wrap overflow-hidden py-2">
@@ -281,7 +281,7 @@ export const HomePage: React.FC = () => {
                 {dynamicPrograms.map((item, idx) => (
                   <div
                     key={`${half}-${item.key}-${idx}`}
-                    className={`w-[320px] sm:w-[370px] shrink-0 rounded-2xl p-6 flex flex-col justify-between border ${
+                    className={`w-[300px] sm:w-[345px] shrink-0 rounded-2xl p-6 flex flex-col justify-between border ${
                       item.dark
                         ? 'bg-tk-navy text-white border-tk-navy'
                         : 'bg-white text-tk-navy border-tk-navy/15 shadow-sm'
@@ -334,8 +334,8 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 5. TEMAN NGAJAK SUKSES & CUAN BARENG */}
-      <section className="tk-bg-cream py-16 px-4 sm:px-6 border-b border-tk-navy/10">
-        <div className="w-full px-2 sm:px-6 lg:px-10 space-y-12">
+      <section className="tk-bg-cream py-16 border-b border-tk-navy/10">
+        <div className="tk-container space-y-12">
           <div className="bg-white border border-tk-navy/15 rounded-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div className="lg:col-span-5">
               <span className="text-xs font-extrabold uppercase tracking-widest text-[#B88900]">Program referral</span>
@@ -413,8 +413,8 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 6. KENAPA TEMANKARIR? */}
-      <section className="py-16 px-4 sm:px-6 bg-white border-b border-tk-navy/10">
-        <div className="w-full px-2 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <section className="py-16 bg-white border-b border-tk-navy/10">
+        <div className="tk-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5">
             <span className="text-xs font-extrabold uppercase tracking-widest text-[#B88900]">kenapa TemanKarir?</span>
             <h2 className="tk-h1 text-3xl sm:text-4xl text-tk-navy mt-2">
@@ -453,8 +453,8 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 7. TEMAN SUKSES (TESTIMONI) */}
-      <section id="cerita" className="tk-bg-cream py-16 px-4 sm:px-6 border-b border-tk-navy/10">
-        <div className="w-full px-2 sm:px-6 lg:px-10">
+      <section id="cerita" className="tk-bg-cream py-16 border-b border-tk-navy/10">
+        <div className="tk-container">
           <div className="max-w-2xl mb-10">
             <span className="text-xs font-extrabold uppercase tracking-widest text-[#B88900]">Teman Sukses</span>
             <h2 className="tk-h1 text-3xl sm:text-4xl text-tk-navy mt-1">
@@ -538,8 +538,9 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 8. CTA AKHIR & LEGALITAS */}
-      <section className="py-14 px-4 sm:px-6 bg-white">
-        <div className="w-full px-2 sm:px-6 lg:px-10 bg-tk-yellow rounded-2xl p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <section className="py-14 bg-white">
+        <div className="tk-container">
+          <div className="bg-tk-yellow rounded-2xl p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
             <span className="text-xs font-extrabold uppercase tracking-wider text-tk-navy">
               Mau jadi Teman Sukses berikutnya?
@@ -559,6 +560,7 @@ export const HomePage: React.FC = () => {
             <Link to="/cari-kerja" className="tk-btn bg-white text-tk-navy">
               Info Lowongan
             </Link>
+          </div>
           </div>
         </div>
       </section>
